@@ -1,0 +1,612 @@
+{
+  "id": 88,
+  "name": "Seascape 88",
+  "grid": {
+    "w": 10,
+    "h": 12,
+    "blocked": [
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        11
+      ]
+    ]
+  },
+  "roadCapacity": 5,
+  "picture": {
+    "w": 180,
+    "h": 143,
+    "palette": {
+      "P": "purple",
+      "B": "blue",
+      "R": "red",
+      "Y": "yellow",
+      "O": "orange",
+      "N": "pink",
+      "W": "white"
+    },
+    "rle": [
+      "180P",
+      "180P",
+      "119P10N51P",
+      "116P16N48P",
+      "114P20N46P",
+      "113P22N45P",
+      "112P24N44P",
+      "111P26N43P",
+      "110P28N42P",
+      "109P30N41P",
+      "108P32N40P",
+      "107P34N39P",
+      "107P34N39P",
+      "107P34N39P",
+      "106P36N38P",
+      "106P36N38P",
+      "106P36N38P",
+      "105P38N37P",
+      "105P38N37P",
+      "105P38N37P",
+      "105P38N37P",
+      "105P38N37P",
+      "105P38N37P",
+      "105P38N37P",
+      "105P38N37P",
+      "106P36N38P",
+      "106P36N38P",
+      "106P28N8W38P",
+      "107P24N14W35P",
+      "107P22N18W33P",
+      "108P19N22W31P",
+      "108P18N24W30P",
+      "109P16N26W29P",
+      "110P14N28W28P",
+      "111P12N30W27P",
+      "112P10N32W26P",
+      "113P9N32W26P",
+      "115P6N34W25P",
+      "117P4N34W25P",
+      "107P4R9P36W24P",
+      "107P4R9P36W24P",
+      "104P1R2P4R9P36W24P",
+      "12P8O83P2R2P4R8P38W23P",
+      "9P14O79P3R2P4R8P38W23P",
+      "7P18O76P4R2P4R8P38W23P",
+      "5P22O74P4R2P4R8P38W23P",
+      "4P24O72P5R2P4R7P1B38W23P",
+      "3P26O70P6R2P4R6P2B38W23P",
+      "2P28O68P7R2P4R5P3B38W23P",
+      "1P30O66P8R2P4R2P1R2P3B38W23P",
+      "32O65P8R2P4R2P2R5B36W24P",
+      "32O64P9R2P4R2P2R5B36W24P",
+      "33O62P10R2P4R2P1R6B36W24P",
+      "33O61P11R2P4R2P1R7B34W25P",
+      "34O59P12R2P4R2P1R7B34W25P",
+      "34O59P12R2P4R2P9B32W26P",
+      "34O58P13R2P4R2P9B32W26P",
+      "35O56P14R2P4R2P10B30W27P",
+      "35O55P15R2P4R2P11B28W28P",
+      "35O54P16R2P4R2P12B26W29P",
+      "35O54P16R2P4R2P13B24W1B29P",
+      "35O53P17R2P4R2P14B22W2B29P",
+      "35O52P18R2P4R2P16B18W4B29P",
+      "35O51P19R2P4R2P1R17B14W5B30P",
+      "35O50P20R2P4R2P1R20B8W8B30P",
+      "34O51P20R2P4R2P1R36B30P",
+      "34O50P21R2P4R2P2R34B31P",
+      "34O49P22R2P4R2P2R34B31P",
+      "33O49P23R2P4R2P3R32B32P",
+      "33O48P24R2P4R2P3R32B32P",
+      "32O49P24R2P4R2P4R30B33P",
+      "32O48P25R2P4R2P5R28B34P",
+      "1P30O48P26R2P4R2P6R26B35P",
+      "2P28O48P27R2P4R2P7R24B36P",
+      "3P26O48P28R2P4R2P8R22B37P",
+      "4P24O49P28R2P4R2P10R18B39P",
+      "5P22O49P29R2P4R2P12R14B1R40P",
+      "7P18O50P30R2P4R2P15R8B5R39P",
+      "9P14O51P31R2P4R2P29R38P",
+      "12P8O53P32R2P4R2P30R37P",
+      "81P24R2P4R2P22R45P",
+      "13P2Y82P8R2P4R2P7R60P",
+      "10P8Y89P4R12P6Y51P",
+      "8P12Y87P4R10P10Y49P",
+      "7P14Y48P80R31P",
+      "6P16Y48P78R32P",
+      "5P18Y28P7Y13P76R33P",
+      "3P22Y23P14Y9P76R33P",
+      "2P24Y20P20Y4P2Y74R10P11Y13P",
+      "1P26Y17P29Y72R8P17Y10P",
+      "28Y15P30Y72R5P24Y4P2Y",
+      "29Y12P33Y70R36Y",
+      "31Y8P36Y68R37Y",
+      "75Y68R37Y",
+      "76Y66R38Y",
+      "77Y64R39Y",
+      "77Y64R39Y",
+      "20Y12W46Y62R40Y",
+      "17Y18W44Y60R41Y",
+      "15Y22W42Y60R41Y",
+      "14Y24W42Y58R42Y",
+      "13Y26W42Y56R6Y14B23Y",
+      "13Y26W99Y24B18Y",
+      "14Y24W97Y30B15Y",
+      "15Y22W97Y32B14Y",
+      "17Y18W98Y34B13Y",
+      "20Y12W101Y34B13Y",
+      "134Y32B14Y",
+      "135Y30B15Y",
+      "138Y24B18Y",
+      "143Y14B23Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "94Y12O74Y",
+      "91Y18O71Y",
+      "89Y22O69Y",
+      "87Y26O67Y",
+      "86Y28O66Y",
+      "86Y28O66Y",
+      "86Y28O66Y",
+      "86Y28O66Y",
+      "87Y26O67Y",
+      "89Y22O69Y",
+      "91Y18O71Y",
+      "94Y12O74Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y"
+    ]
+  },
+  "cars": [
+    {
+      "x": 8,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "red"
+    },
+    {
+      "x": 4,
+      "y": 10,
+      "len": 1,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "len": 1,
+      "dir": "right",
+      "color": "yellow"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "len": 1,
+      "dir": "down-right",
+      "color": "yellow"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "len": 2,
+      "dir": "right",
+      "color": "yellow"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "len": 2,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "len": 3,
+      "dir": "up",
+      "color": "yellow"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "len": 3,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "len": 2,
+      "dir": "down",
+      "color": "yellow"
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "len": 2,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "len": 1,
+      "dir": "down-left",
+      "color": "yellow"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "len": 1,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "len": 2,
+      "dir": "right",
+      "color": "yellow"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "len": 2,
+      "dir": "up-right",
+      "color": "yellow"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "len": 1,
+      "dir": "down-right",
+      "color": "yellow"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "len": 2,
+      "dir": "right",
+      "color": "yellow"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "len": 1,
+      "dir": "down-left",
+      "color": "red"
+    },
+    {
+      "x": 7,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "red"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "len": 1,
+      "dir": "down",
+      "color": "red"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "len": 1,
+      "dir": "down-right",
+      "color": "blue"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "len": 1,
+      "dir": "down-left",
+      "color": "blue"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "len": 3,
+      "dir": "up",
+      "color": "orange"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "len": 2,
+      "dir": "down-left",
+      "color": "orange"
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "len": 1,
+      "dir": "up-left",
+      "color": "white"
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "len": 1,
+      "dir": "up",
+      "color": "white"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "len": 2,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 2,
+      "y": 11,
+      "len": 2,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "len": 1,
+      "dir": "up-left",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "len": 2,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "len": 1,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "len": 2,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 9,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "len": 1,
+      "dir": "down-left",
+      "color": "purple"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "len": 1,
+      "dir": "down-left",
+      "color": "yellow"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "len": 1,
+      "dir": "down-right",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "len": 1,
+      "dir": "down-left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "pink"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "pink"
+    }
+  ],
+  "meta": {
+    "difficulty": 7.9,
+    "fSmart": 0.85,
+    "rEarly": 0.882,
+    "pressure": 0.5,
+    "solverSlotsMin": 4,
+    "jamReachable": true,
+    "solution": [
+      7,
+      14,
+      13,
+      5,
+      16,
+      23,
+      3,
+      4,
+      29,
+      30,
+      33,
+      34,
+      36,
+      6,
+      0,
+      18,
+      38,
+      27,
+      39,
+      31,
+      40,
+      11,
+      41,
+      43,
+      44,
+      15,
+      45,
+      17,
+      35,
+      20,
+      46,
+      49,
+      28,
+      42,
+      50,
+      26,
+      10,
+      1,
+      25,
+      32,
+      8,
+      19,
+      24,
+      21,
+      2,
+      37,
+      47,
+      22,
+      12,
+      48,
+      9
+    ],
+    "family": "Seascape",
+    "target": 7.5,
+    "seed": 801601
+  }
+}

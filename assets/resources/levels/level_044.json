@@ -1,0 +1,423 @@
+{
+  "id": 44,
+  "name": "Dunes 44",
+  "grid": {
+    "w": 9,
+    "h": 9,
+    "blocked": [
+      [
+        7,
+        7
+      ],
+      [
+        5,
+        7
+      ]
+    ]
+  },
+  "roadCapacity": 5,
+  "picture": {
+    "w": 180,
+    "h": 128,
+    "palette": {
+      "W": "white",
+      "N": "pink",
+      "G": "green",
+      "B": "blue",
+      "P": "purple"
+    },
+    "rle": [
+      "113G28B39G",
+      "112G30B38G",
+      "112G30B38G",
+      "111G32B37G",
+      "111G32B37G",
+      "110G34B36G",
+      "110G34B36G",
+      "110G34B36G",
+      "109G36B35G",
+      "109G36B35G",
+      "109G36B35G",
+      "109G36B35G",
+      "109G36B35G",
+      "109G36B35G",
+      "109G36B35G",
+      "109G36B35G",
+      "110G34B36G",
+      "110G34B36G",
+      "110G34B36G",
+      "111G32B37G",
+      "60G8B43G32B37G",
+      "59G10B43G30B38G",
+      "58G12B42G30B38G",
+      "57G14B42G28B39G",
+      "57G14B43G26B40G",
+      "56G16B43G24B41G",
+      "56G16B44G22B42G",
+      "56G16B46G18B44G",
+      "56G16B48G14B46G",
+      "56G16B51G8B49G",
+      "57G14B109G",
+      "57G14B83G4P22G",
+      "55G3P12B4P74G15P17G",
+      "52G7P10B7P70G20P14G",
+      "50G10P8B10P65G26P11G",
+      "48G15P2B15P61G31P8G",
+      "46G36P58G34P6G",
+      "44G39P55G38P4G",
+      "42G43P51G42P2G",
+      "40G46P49G45P",
+      "38G49P46G47P",
+      "36G53P43G48P",
+      "6P27G57P41G49P",
+      "11P18G63P37G51P",
+      "20P2G71P35G52P",
+      "95P31G54P",
+      "96P28G56P",
+      "98P24G58P",
+      "100P20G60P",
+      "102P16G62P",
+      "106P9G65P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "137P8W35P",
+      "55P9W70P13W33P",
+      "51P16W64P18W31P",
+      "47P21W61P22W29P",
+      "26P44W56P26W28P",
+      "23P49W49P33W26P",
+      "20P53W31P51W25P",
+      "18P56W27P56W23P",
+      "17P59W22P60W22P",
+      "15P63W18P64W17P3W",
+      "13P66W15P68W12P6W",
+      "11P71W9P75W3P11W",
+      "2W6P172W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "1N68W10N67W11N23W",
+      "4N62W16N61W16N21W",
+      "6N58W20N57W20N19W",
+      "8N54W24N54W23N17W",
+      "10N51W26N51W26N16W",
+      "11N48W30N48W29N14W",
+      "13N45W32N45W32N13W",
+      "14N43W34N43W35N11W",
+      "15N40W38N40W37N10W",
+      "17N37W40N37W40N9W",
+      "18N35W42N35W43N7W",
+      "19N32W46N32W45N6W",
+      "21N29W48N29W48N5W",
+      "22N26W51N27W51N3W",
+      "24N23W54N23W54N2W",
+      "26N19W58N20W57N",
+      "28N15W62N16W59N",
+      "30N10W67N11W62N",
+      "180N",
+      "180N",
+      "180N",
+      "180N",
+      "180N",
+      "180N",
+      "180N",
+      "180N"
+    ]
+  },
+  "cars": [
+    {
+      "x": 6,
+      "y": 4,
+      "len": 1,
+      "dir": "up-left",
+      "color": "purple"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "len": 1,
+      "dir": "down-left",
+      "color": "purple"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "len": 2,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "len": 1,
+      "dir": "down-right",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "len": 1,
+      "dir": "up",
+      "color": "white"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "len": 1,
+      "dir": "down",
+      "color": "white"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "len": 1,
+      "dir": "down",
+      "color": "white"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "len": 1,
+      "dir": "right",
+      "color": "white"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "len": 1,
+      "dir": "down-left",
+      "color": "white"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "len": 2,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "len": 1,
+      "dir": "down-right",
+      "color": "pink"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "len": 1,
+      "dir": "right",
+      "color": "pink"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "len": 1,
+      "dir": "up",
+      "color": "pink"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "len": 1,
+      "dir": "right",
+      "color": "pink"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "len": 1,
+      "dir": "up",
+      "color": "green"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "len": 2,
+      "dir": "up",
+      "color": "green"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "len": 1,
+      "dir": "up-left",
+      "color": "green"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "len": 1,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "len": 1,
+      "dir": "up",
+      "color": "green"
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "len": 1,
+      "dir": "up-right",
+      "color": "green"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "len": 1,
+      "dir": "down-left",
+      "color": "green"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "len": 2,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "len": 2,
+      "dir": "up-left",
+      "color": "blue"
+    }
+  ],
+  "meta": {
+    "difficulty": 4.9,
+    "fSmart": 0.5,
+    "rEarly": 0.803,
+    "pressure": 0,
+    "solverSlotsMin": 3,
+    "jamReachable": true,
+    "solution": [
+      13,
+      10,
+      16,
+      14,
+      3,
+      6,
+      4,
+      18,
+      12,
+      9,
+      17,
+      20,
+      2,
+      21,
+      7,
+      23,
+      24,
+      25,
+      5,
+      26,
+      19,
+      27,
+      8,
+      28,
+      29,
+      30,
+      0,
+      15,
+      11,
+      1,
+      22
+    ],
+    "family": "Dunes",
+    "target": 4.5,
+    "seed": 767352
+  }
+}

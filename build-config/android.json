@@ -1,0 +1,41 @@
+{
+    "taskName": "android",
+    "name": "Sand Jam",
+    "platform": "android",
+    "outputName": "android",
+    "buildPath": "./build",
+    "debug": false,
+    "sourceMaps": false,
+    "md5Cache": true,
+    "skipCompressTexture": false,
+    "startScene": "e5f5a818-d86a-4136-977e-ba9cfd0871db",
+    "packages": {
+        "android": {
+            "packageName": "com.shashankkapoor.sandjam",
+            "orientation": {
+                "landscapeLeft": false,
+                "landscapeRight": false,
+                "portrait": true,
+                "upsideDown": false
+            },
+            "apiLevel": 23,
+            "appABIs": [
+                "arm64-v8a",
+                "armeabi-v7a"
+            ],
+            "outputFormat": "aab",
+            "useDebugKey": false,
+            "remoteUrl": "",
+            "sdkPath": "",
+            "ndkPath": "",
+            "renderBackEnd": {
+                "gles3": true,
+                "vulkan": false
+            }
+        },
+        "native": {
+            "JobSystem": "none",
+            "nativeCodeBundleMode": "wasm"
+        }
+    }
+}

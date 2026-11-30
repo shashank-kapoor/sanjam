@@ -1,0 +1,724 @@
+{
+  "id": 103,
+  "name": "City 103",
+  "grid": {
+    "w": 12,
+    "h": 13,
+    "blocked": [
+      [
+        11,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        10,
+        5
+      ]
+    ]
+  },
+  "roadCapacity": 5,
+  "picture": {
+    "w": 240,
+    "h": 186,
+    "palette": {
+      "R": "red",
+      "P": "purple",
+      "W": "white",
+      "G": "green",
+      "N": "pink",
+      "O": "orange",
+      "B": "blue"
+    },
+    "rle": [
+      "240O",
+      "240O",
+      "240O",
+      "240O",
+      "240O",
+      "240O",
+      "216O2B22O",
+      "215O4B21O",
+      "146O2B67O4B21O",
+      "145O4B67O2B22O",
+      "144O5B91O",
+      "144O4B92O",
+      "145O2B93O",
+      "222O2B16O",
+      "221O4B15O",
+      "177O2B42O4B15O",
+      "68O2B106O4B42O2B16O",
+      "67O4B104O5B22O6B32O",
+      "67O4B104O4B20O12B29O",
+      "68O2B106O2B20O14B28O",
+      "197O16B27O",
+      "196O18B26O",
+      "195O20B25O",
+      "194O22B24O",
+      "194O22B24O",
+      "194O22B24O",
+      "193O24B23O",
+      "69O2B18O2B102O24B23O",
+      "68O4B16O4B101O24B23O",
+      "68O4B16O4B3O2B96O24B23O",
+      "69O2B18O2B3O4B95O24B23O",
+      "12O2B80O4B95O24B23O",
+      "11O4B80O2B97O22B24O",
+      "11O4B18O5P156O22B24O",
+      "12O2B19O5P156O22B24O",
+      "33O5P157O20B25O",
+      "33O5P158O18B26O",
+      "33O5P159O16B27O",
+      "33O5P37O2B121O14B28O",
+      "33O5P36O4B121O12B29O",
+      "33O5P36O4B124O6B32O",
+      "33O5P37O2B163O",
+      "33O5P202O",
+      "33O5P202O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "20O2B3O21W194O",
+      "19O4B2O4W4G13W194O",
+      "19O4B2O4W4G13W194O",
+      "20O2B3O4W4G13W194O",
+      "25O4W4G13W194O",
+      "25O4W4G13W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W66O2B126O",
+      "25O4W4G13W65O4B125O",
+      "25O4W4G13W65O4B125O",
+      "25O4W4G13W66O2B126O",
+      "25O4W4G13W194O",
+      "25O4W4G13W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W194O",
+      "25O21W131O4P59O",
+      "25O21W131O4P59O",
+      "25O21W16O5P110O4P59O",
+      "21R4O21W16O5P110O4P59O",
+      "21R4O21W16O5P110O4P59O",
+      "21R4O21W16O5P110O4P59O",
+      "21R4O21W16O5P110O4P14O32R13O",
+      "21R4O21W16O5P110O4P14O32R13O",
+      "21R4O21W16O5P110O4P14O32R13O",
+      "21R4O4W4G13W16O5P110O4P14O32R13O",
+      "21R4O4W4G13W16O5P52O4P54O4P14O32R13O",
+      "21R4O4W4G13W16O5P52O4P44O24B4O32R13O",
+      "21R4O4W4G13W6O25N42O4P44O24B4O32R13O",
+      "21R4O4W4G13W6O25N42O4P44O24B4O32R13O",
+      "21R4O21W6O25N42O4P44O24B4O32R13O",
+      "21R4O21W6O25N42O4P44O24B4O32R13O",
+      "21R4O21W6O25N42O4P44O24B4O32R13O",
+      "21R4O21W6O25N42O4P44O24B4O32R13O",
+      "21R4O21W6O25N42O4P44O24B4O32R13O",
+      "21R4O21W6O25N42O4P44O24B4O32R13O",
+      "4G6R4G7R4O4W4G13W6O4N4G17N42O4P23O4G17O14B4G6B4O4R4G6R4G14R13O",
+      "4G6R4G7R4O4W4G13W6O4N4G17N42O4P23O4G17O14B4G6B4O4R4G6R4G14R13O",
+      "4G6R4G7R4O4W4G13W6O4N4G17N31O26P12O4G17O14B4G6B4O4R4G6R4G14R13O",
+      "4G6R4G7R4O4W4G13W6O4N4G17N31O26P12O4G17O14B4G6B4O4R4G6R4G14R13O",
+      "4G6R4G7R4O4W4G13W6O4N4G17N31O26P12O4G17O14B4G6B4O4R4G6R4G14R13O",
+      "21R4O21W6O25N31O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O4N4G6N4G7N8O21G2O4P4G6P4G8P12O4G17O4B4G16B4O4R4G6R4G14R13O",
+      "21R4O21W6O4N4G6N4G7N8O21G2O4P4G6P4G8P12O4G17O4B4G16B4O4R4G6R4G14R13O",
+      "21R4O21W6O4N4G6N4G7N8O21G2O4P4G6P4G8P12O4G17O4B4G16B4O4R4G6R4G14R13O",
+      "21R4O21W6O4N4G6N4G7N8O21G2O4P4G6P4G8P12O4G17O4B4G16B4O4R4G6R4G14R13O",
+      "21R4O21W6O4N4G6N4G7N8O21G2O4P4G6P4G8P12O4G17O4B4G16B4O4R4G6R4G14R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "10R4G7R4O4W4G13W6O4N4G17N8O21G2O4P4G18P12O4G17O4B4G6B4G6B4O4R4G6R4G14R13O",
+      "10R4G7R4O4W4G13W6O4N4G17N8O21G2O4P4G18P12O4G17O4B4G6B4G6B4O4R4G6R4G14R13O",
+      "10R4G7R4O4W4G13W6O4N4G17N8O21G2O4P4G18P12O4G17O4B4G6B4G6B4O4R4G6R4G14R13O",
+      "10R4G7R4O4W4G13W6O4N4G17N8O21G2O4P4G18P12O4G17O4B4G6B4G6B4O4R4G6R4G14R13O",
+      "10R4G7R4O4W4G13W6O4N4G17N8O21G2O4P4G18P12O4G17O4B4G6B4G6B4O4R4G6R4G14R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O9R8N15R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O7R12N13R13O",
+      "4G6R3G6N2R4O21W6O14N4G7N8O21G2O4P4G6P4G8P12O4G17O4B4G6B4G6B4O4R1G16N11R13O",
+      "4G6R12N3O21W6O15N3G7N8O21G2O8N6P4G8P12O4G17O4B4G6B4G6B4O4R18N10R13O",
+      "4G5R14N2O21W6O17N1G7N8O21G12N4P4G8P12O4G17O4B4G6B4G6B4O3R20N9R13O",
+      "4G4R16N1O21W6O25N8O19G16N2P4G8P12O4G17O4B4G6B4G6B4O2R22N8R13O",
+      "4G3R18N21W6O25N8O18G18N1P4G8P12O4G17O4B4G6B4G6B4O2R22N8R13O",
+      "6R20N20W6O25N8O17G20N12P33O24B4O1R24N7R13O",
+      "6R20N20W6O25N8O16G22N11P23O6N4O24B4O1R24N7R13O",
+      "6R20N20W6O25N8O16G22N11P21O10N2O24B4O26N6R13O",
+      "5R22N19W6O25N8O15G24N10P20O12N1O24B4O26N6R13O",
+      "5R22N19W6O25N8O15G24N10P19O14N24B4O26N6R13O",
+      "5R22N19W6O25N8O14G26N9P19O14N24B4O26N6R13O",
+      "4G1R22N19W6O25N8O14G26N1G8P18O16N3B4G6B4G6B4O26N6R13O",
+      "4G1R22N19W6O25N8O14G26N1G8P18O16N3B4G6B4G6B4O26N6R13O",
+      "4G1R22N19W6O25N8O14G26N1G8P18O16N3B4G6B4G6B4O26N6R13O",
+      "4G2R20N20W6O25N8O14G26N1G8P18O16N3B4G6B4G6B4O26N6R13O",
+      "4G2R20N20W6O4N1G20N8O14G26N1G8P18O16N3B4G6B4G6B4O1R24N7R13O",
+      "6R20N20W6O25N8O14G26N9P18O16N23B4O1R24N7R13O",
+      "7R18N21W6O25N8O14G26N9P19O14N24B4O2R22N8R13O",
+      "8R16N1O21W6O25N8O15G24N10P19O14N24B4O2R22N8R13O",
+      "9R14N2O21W6O10N4W11N8O15G24N10P20O12N1O24B4O3R20N9R13O",
+      "10R12N3O21W6O10N4W11N8O16G22N11P21O10N2O24B4O4R18N10R13O",
+      "13R6N2R4O21W6O10N4W11N8O16G22N11P23O6N4O24B4O5R16N11R13O",
+      "4G6R4G4W3R4O4W4G13W6O4N4G2N4W11N8O17G20N12P12O4G8O4W5O14B4G6B4O4R3G12N13R13O",
+      "4G6R4G4W3R4O4W4G13W6O4N4G2N4W11N8O18G18N13P12O4G8O4W5O14B4G6B4O4R4G1R8N15R13O",
+      "4G6R4G4W3R4O4W4G13W6O4N4G2N4W11N8O19G16N14P12O4G8O4W5O14B4G6B4O4R4G3R4W17R13O",
+      "4G6R4G4W3R4O4W4G13W6O4N4G2N4W11N8O21G12N16P12O4G8O4W5O14B4G6B4O4R4G3R4W17R13O",
+      "4G6R4G4W3R4O4W4G13W6O4N4G2N4W11N8O21G2O8N18P12O4G8O4W5O14B4G6B4O4R4G3R4W17R13O",
+      "14R4W3R4O21W6O10N4W11N8O21G2O2P4W20P24O4W5O24B4O11R4W17R13O",
+      "14R4W3R4O21W6O10N4W11N8O21G2O2P4W20P24O4W5O24B4O11R4W17R13O",
+      "14R4W3R4O21W6O10N4W11N8O21G2O2P4W20P24O4W5O24B4O11R4W17R13O",
+      "14R4W3R4O21W6O10N4W11N8O21G2O2P4W20P24O4W5O24B4O11R4W17R13O",
+      "14R4W3R4O21W6O10N4W11N8O21G2O2P4W20P24O4W5O24B4O11R4W17R13O",
+      "14R4W3R4O21W6O10N4W11N8O21G2O2P4W20P24O4W5O24B4O11R4W17R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "21R4O21W6O25N8O21G2O26P33O24B4O32R13O",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "8P12B16P12B16P12B16P12B16P12B16P12B16P12B16P12B16P8B",
+      "8P12B16P12B16P12B16P12B16P12B16P12B16P12B16P12B16P8B",
+      "8P12B16P12B16P12B16P12B16P12B16P12B16P12B16P12B16P8B",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P",
+      "240P"
+    ]
+  },
+  "cars": [
+    {
+      "x": 3,
+      "y": 1,
+      "len": 1,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "len": 1,
+      "dir": "left",
+      "color": "orange"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "len": 1,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "len": 3,
+      "dir": "up",
+      "color": "orange"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "len": 2,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "len": 1,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "len": 3,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "len": 1,
+      "dir": "down-left",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 11,
+      "len": 3,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "len": 1,
+      "dir": "down-left",
+      "color": "orange"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "len": 1,
+      "dir": "up-right",
+      "color": "orange"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "len": 1,
+      "dir": "down-right",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "len": 2,
+      "dir": "up-left",
+      "color": "orange"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "len": 3,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "len": 1,
+      "dir": "left",
+      "color": "orange"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "len": 2,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 1,
+      "y": 12,
+      "len": 1,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "len": 1,
+      "dir": "down-left",
+      "color": "white"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "len": 1,
+      "dir": "up-right",
+      "color": "white"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "len": 2,
+      "dir": "up-left",
+      "color": "blue"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "len": 1,
+      "dir": "down-left",
+      "color": "blue"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "len": 1,
+      "dir": "up",
+      "color": "blue"
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "len": 1,
+      "dir": "up-left",
+      "color": "red"
+    },
+    {
+      "x": 10,
+      "y": 9,
+      "len": 1,
+      "dir": "up-right",
+      "color": "red"
+    },
+    {
+      "x": 9,
+      "y": 11,
+      "len": 1,
+      "dir": "right",
+      "color": "red"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "len": 1,
+      "dir": "left",
+      "color": "red"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "len": 2,
+      "dir": "down-left",
+      "color": "green"
+    },
+    {
+      "x": 10,
+      "y": 11,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "len": 2,
+      "dir": "down",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "len": 3,
+      "dir": "down",
+      "color": "pink"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "len": 1,
+      "dir": "up-left",
+      "color": "pink"
+    },
+    {
+      "x": 0,
+      "y": 11,
+      "len": 1,
+      "dir": "left",
+      "color": "pink"
+    },
+    {
+      "x": 5,
+      "y": 12,
+      "len": 1,
+      "dir": "up-right",
+      "color": "pink"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "len": 2,
+      "dir": "down",
+      "color": "pink"
+    },
+    {
+      "x": 11,
+      "y": 9,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "len": 1,
+      "dir": "up-left",
+      "color": "purple"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "len": 3,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 7,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "len": 2,
+      "dir": "up-right",
+      "color": "purple"
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 11,
+      "y": 11,
+      "len": 1,
+      "dir": "up-right",
+      "color": "orange"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "len": 1,
+      "dir": "up-right",
+      "color": "orange"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "len": 2,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "len": 1,
+      "dir": "down",
+      "color": "orange"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "len": 1,
+      "dir": "up",
+      "color": "orange"
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "len": 1,
+      "dir": "up-right",
+      "color": "orange"
+    },
+    {
+      "x": 11,
+      "y": 12,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "len": 2,
+      "dir": "down-left",
+      "color": "orange"
+    },
+    {
+      "x": 0,
+      "y": 12,
+      "len": 1,
+      "dir": "left",
+      "color": "orange"
+    },
+    {
+      "x": 11,
+      "y": 10,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "len": 1,
+      "dir": "left",
+      "color": "orange"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "len": 1,
+      "dir": "down-right",
+      "color": "orange"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "len": 1,
+      "dir": "down-right",
+      "color": "orange"
+    }
+  ],
+  "meta": {
+    "difficulty": 8,
+    "fSmart": 0.65,
+    "rEarly": 0.82,
+    "pressure": 1,
+    "solverSlotsMin": 5,
+    "jamReachable": true,
+    "solution": [
+      38,
+      22,
+      28,
+      20,
+      32,
+      0,
+      3,
+      9,
+      11,
+      12,
+      14,
+      16,
+      17,
+      39,
+      43,
+      33,
+      34,
+      35,
+      44,
+      42,
+      46,
+      30,
+      27,
+      48,
+      18,
+      29,
+      49,
+      50,
+      10,
+      41,
+      13,
+      23,
+      40,
+      7,
+      51,
+      47,
+      52,
+      53,
+      36,
+      5,
+      8,
+      25,
+      54,
+      19,
+      4,
+      2,
+      55,
+      26,
+      37,
+      45,
+      21,
+      56,
+      31,
+      15,
+      6,
+      24,
+      57,
+      1,
+      58,
+      59
+    ],
+    "family": "City",
+    "target": 7.8,
+    "seed": 1025115,
+    "regions": 93
+  }
+}

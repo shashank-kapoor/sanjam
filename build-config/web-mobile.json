@@ -1,0 +1,32 @@
+{
+    "taskName": "web-mobile",
+    "name": "Sand Jam",
+    "platform": "web-mobile",
+    "outputName": "web-mobile",
+    "buildPath": "./build",
+    "debug": false,
+    "sourceMaps": false,
+    "md5Cache": true,
+    "skipCompressTexture": false,
+    "mainBundleCompressionType": "merge_dep",
+    "mainBundleIsRemote": false,
+    "moveRemoteBundleScript": false,
+    "startScene": "e5f5a818-d86a-4136-977e-ba9cfd0871db",
+    "useSplashScreen": true,
+    "splashScreen": {
+        "displayRatio": 0.4,
+        "totalTime": 800,
+        "watermarkLocation": "default",
+        "autoFit": true,
+        "logo": { "type": "none" },
+        "background": { "type": "color", "color": { "x": 0.98, "y": 0.965, "z": 0.925, "w": 1 } }
+    },
+    "packages": {
+        "web-mobile": {
+            "orientation": "portrait",
+            "embedWebDebugger": false,
+            "remoteServerAddress": "",
+            "polyfills": { "asyncFunctions": true }
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "taskName": "ios",
+    "name": "Sand Jam",
+    "platform": "ios",
+    "outputName": "ios",
+    "buildPath": "./build",
+    "debug": false,
+    "sourceMaps": false,
+    "md5Cache": true,
+    "skipCompressTexture": false,
+    "startScene": "e5f5a818-d86a-4136-977e-ba9cfd0871db",
+    "packages": {
+        "ios": {
+            "packageName": "com.shashankkapoor.sandjam",
+            "orientation": {
+                "landscapeLeft": false,
+                "landscapeRight": false,
+                "portrait": true,
+                "upsideDown": false
+            },
+            "targetVersion": "13.0",
+            "developerTeam": "",
+            "skipUpdateXcodeProject": false,
+            "renderBackEnd": {
+                "metal": true,
+                "gles3": false
+            }
+        },
+        "native": {
+            "JobSystem": "none",
+            "nativeCodeBundleMode": "wasm"
+        }
+    }
+}

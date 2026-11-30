@@ -1,0 +1,461 @@
+{
+  "id": 81,
+  "name": "Chevrons 81",
+  "grid": {
+    "w": 9,
+    "h": 10,
+    "blocked": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        6,
+        8
+      ]
+    ]
+  },
+  "roadCapacity": 4,
+  "picture": {
+    "w": 180,
+    "h": 145,
+    "palette": {
+      "Y": "yellow",
+      "B": "blue",
+      "W": "white",
+      "N": "pink",
+      "P": "purple",
+      "G": "green"
+    },
+    "rle": [
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "19P2G38P2G38P2G38P2G38P1G",
+      "17P6G34P6G34P6G34P6G34P3G",
+      "15P10G30P10G30P10G30P10G30P5G",
+      "14P12G28P12G28P12G28P12G28P6G",
+      "12P16G24P16G24P16G24P16G24P8G",
+      "10P20G20P20G20P20G20P20G20P10G",
+      "8P24G16P24G16P24G16P24G16P12G",
+      "6P28G12P28G12P28G12P28G12P14G",
+      "5P30G10P30G10P30G10P30G10P15G",
+      "3P34G6P34G6P34G6P34G6P17G",
+      "1P38G2P38G2P38G2P38G2P19G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "19G2B38G2B38G2B38G2B38G1B",
+      "17G1P4B1P34G1P4B1P34G5B1P34G5B1P34G3B",
+      "15G1P8B1P30G1P8B1P30G1P8B1P30G1P8B1P30G1P4B",
+      "14G12B28G12B28G12B28G12B28G6B",
+      "12G16B24G15B1P24G15B1P24G15B1P24G8B",
+      "10G1P18B1P20G1P18B1P20G1P18B1P20G1P18B1P20G1P9B",
+      "8G1P22B1P16G1P22B1P16G1P22B1P16G1P22B1P16G1P11B",
+      "6G2P24B2P12G2P24B2P12G1P25B2P12G1P25B2P12G1P13B",
+      "5G1P28B1P10G1P28B1P10G1P28B1P10G1P28B1P10G1P14B",
+      "3G1P32B1P6G1P32B1P6G1P32B1P6G1P32B1P6G1P16B",
+      "1G1P36B1P2G1P35B2P2G1P35B2P2G1P35B2P2G1P18B",
+      "1P38B2P38B2P38B2P38B2P19B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "19B2W38B2W38B2W38B2W38B1W",
+      "17B6W34B6W34B6W34B6W34B3W",
+      "14B12W28B12W28B12W28B12W28B6W",
+      "12B16W24B16W24B16W24B16W24B8W",
+      "10B20W20B20W20B20W20B20W20B10W",
+      "8B24W16B24W16B24W16B24W16B12W",
+      "6B28W12B28W12B28W12B28W12B14W",
+      "3B34W6B34W6B34W6B34W6B17W",
+      "1B38W2B38W2B38W2B38W2B19W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "19W2Y38W2Y38W2Y38W2Y38W1Y",
+      "17W1P4Y1P34W1P4Y1P34W1P4Y1P34W1P4Y1P34W1P2Y",
+      "14W2P8Y2P28W2P8Y2P28W2P8Y2P28W2P8Y2P28W2P4Y",
+      "12W3P10Y3P24W3P10Y3P24W3P10Y3P24W3P10Y3P24W3P5Y",
+      "10W4P12Y4P20W4P12Y4P20W4P12Y4P20W4P12Y4P20W4P6Y",
+      "8W4P16Y4P16W4P16Y4P16W4P16Y4P16W4P16Y4P16W4P8Y",
+      "6W5P18Y5P12W5P18Y5P12W5P18Y5P12W5P18Y5P12W5P9Y",
+      "3W6P22Y6P6W6P22Y6P6W6P22Y6P6W6P22Y6P6W6P11Y",
+      "1W7P24Y7P2W7P24Y7P2W7P24Y7P2W7P24Y7P2W7P12Y",
+      "6P28Y12P28Y12P28Y12P28Y12P14Y",
+      "5P30Y10P30Y10P30Y10P30Y10P15Y",
+      "4P32Y8P32Y8P32Y8P32Y8P16Y",
+      "2P36Y4P36Y4P36Y4P36Y4P18Y",
+      "1P38Y2P38Y2P38Y2P38Y2P19Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "19Y2N38Y2N38Y2N38Y2N38Y1N",
+      "18Y4N36Y4N36Y4N36Y4N36Y2N",
+      "16Y8N32Y8N32Y8N32Y8N32Y4N",
+      "15Y10N30Y10N30Y10N30Y10N30Y5N",
+      "14Y12N28Y12N28Y12N28Y12N28Y6N",
+      "12Y16N24Y16N24Y16N24Y16N24Y8N",
+      "11Y18N22Y18N22Y18N22Y18N22Y9N",
+      "9Y22N18Y22N18Y22N18Y22N18Y11N",
+      "8Y24N16Y24N16Y24N16Y24N16Y12N",
+      "6Y28N12Y28N12Y28N12Y28N12Y14N",
+      "5Y30N10Y30N10Y30N10Y30N10Y15N",
+      "4Y32N8Y32N8Y32N8Y32N8Y16N",
+      "2Y36N4Y36N4Y36N4Y36N4Y18N",
+      "1Y38N2Y38N2Y38N2Y38N2Y19N",
+      "180N",
+      "180N"
+    ]
+  },
+  "cars": [
+    {
+      "x": 3,
+      "y": 2,
+      "len": 2,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "len": 1,
+      "dir": "up-left",
+      "color": "white"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "white"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "len": 1,
+      "dir": "up",
+      "color": "white"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "len": 3,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "len": 2,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "len": 1,
+      "dir": "down",
+      "color": "yellow"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "len": 3,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "len": 1,
+      "dir": "up",
+      "color": "yellow"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "len": 1,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "len": 1,
+      "dir": "up",
+      "color": "pink"
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "len": 1,
+      "dir": "left",
+      "color": "pink"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "len": 3,
+      "dir": "left",
+      "color": "blue"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "len": 3,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "len": 2,
+      "dir": "up",
+      "color": "blue"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "white"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "len": 3,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "blue"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "len": 3,
+      "dir": "up-right",
+      "color": "yellow"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "len": 2,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "len": 2,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "len": 2,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "len": 2,
+      "dir": "up-right",
+      "color": "purple"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "len": 2,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "len": 1,
+      "dir": "up-left",
+      "color": "white"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    }
+  ],
+  "meta": {
+    "difficulty": 6,
+    "fSmart": 0.5,
+    "rEarly": 0.873,
+    "pressure": 0.5,
+    "solverSlotsMin": 3,
+    "jamReachable": true,
+    "solution": [
+      11,
+      7,
+      10,
+      16,
+      15,
+      17,
+      18,
+      19,
+      21,
+      20,
+      22,
+      24,
+      25,
+      26,
+      27,
+      9,
+      12,
+      4,
+      6,
+      28,
+      14,
+      5,
+      29,
+      3,
+      2,
+      30,
+      31,
+      13,
+      23,
+      1,
+      8,
+      0,
+      32
+    ],
+    "family": "Chevrons",
+    "target": 5.8,
+    "seed": 955626
+  }
+}

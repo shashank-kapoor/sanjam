@@ -1,0 +1,499 @@
+{
+  "id": 91,
+  "name": "Strata 91",
+  "grid": {
+    "w": 10,
+    "h": 11,
+    "blocked": [
+      [
+        9,
+        8
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "roadCapacity": 5,
+  "picture": {
+    "w": 180,
+    "h": 131,
+    "palette": {
+      "B": "blue",
+      "O": "orange",
+      "Y": "yellow",
+      "G": "green",
+      "P": "purple",
+      "W": "white"
+    },
+    "rle": [
+      "19B32O129B",
+      "19B32O129B",
+      "18B34O128B",
+      "18B34O128B",
+      "18B34O128B",
+      "17B36O127B",
+      "17B36O127B",
+      "17B36O127B",
+      "17B36O127B",
+      "17B36O127B",
+      "17B36O127B",
+      "17B36O127B",
+      "17B36O127B",
+      "18B1O8Y25O128B",
+      "16B14Y22O128B",
+      "14B18Y20O128B",
+      "12B22Y17O129B",
+      "11B24Y16O129B",
+      "10B26Y14O130B",
+      "9B28Y13O130B",
+      "8B30Y11O131B",
+      "8B30Y10O132B",
+      "7B32Y8O133B",
+      "7B32Y7O134B",
+      "6B34Y4O136B",
+      "6B34Y2O138B",
+      "6B34Y140B",
+      "5B36Y139B",
+      "5B36Y139B",
+      "3G2B36Y139B",
+      "5G36Y139B",
+      "5G36Y139B",
+      "5G36Y139B",
+      "5G36Y139B",
+      "5G36Y139B",
+      "6G34Y5G135B",
+      "6G34Y12G128B",
+      "6G34Y19G121B",
+      "7G32Y27G114B",
+      "7G32Y34G107B",
+      "8G30Y42G100B",
+      "8G30Y49G93B",
+      "9G28Y56G87B",
+      "10G26Y64G80B",
+      "11G24Y72G73B",
+      "12G22Y80G66B",
+      "14G18Y89G59B",
+      "16G14Y98G52B",
+      "19G8Y108G45B",
+      "142G38B",
+      "149G31B",
+      "156G24B",
+      "163G17B",
+      "170G10B",
+      "177G3B",
+      "180G",
+      "180G",
+      "5P175G",
+      "15P165G",
+      "25P155G",
+      "35P145G",
+      "45P135G",
+      "55P125G",
+      "65P115G",
+      "75P105G",
+      "85P95G",
+      "95P85G",
+      "105P75G",
+      "115P65G",
+      "125P55G",
+      "135P45G",
+      "145P35G",
+      "155P25G",
+      "165P15G",
+      "175P5G",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "3W2B175P",
+      "8W7B165P",
+      "14W11B155P",
+      "20W15B145P",
+      "25W20B135P",
+      "31W24B125P",
+      "37W28B115P",
+      "42W33B105P",
+      "48W37B95P",
+      "53W42B85P",
+      "59W46B75P",
+      "65W50B65P",
+      "70W55B55P",
+      "76W59B45P",
+      "82W63B35P",
+      "87W68B25P",
+      "93W72B15P",
+      "98W77B5P",
+      "104W76B",
+      "110W70B",
+      "115W65B",
+      "121W59B",
+      "127W53B",
+      "132W48B",
+      "138W42B",
+      "143W37B",
+      "149W31B",
+      "155W25B",
+      "160W20B",
+      "166W14B",
+      "172W8B",
+      "177W3B",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W"
+    ]
+  },
+  "cars": [
+    {
+      "x": 3,
+      "y": 7,
+      "len": 2,
+      "dir": "up",
+      "color": "white"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "white"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "len": 3,
+      "dir": "up",
+      "color": "white"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "len": 1,
+      "dir": "up",
+      "color": "white"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "len": 2,
+      "dir": "down",
+      "color": "white"
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "len": 1,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "white"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "len": 1,
+      "dir": "down-right",
+      "color": "purple"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "len": 1,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "len": 2,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "len": 2,
+      "dir": "down-left",
+      "color": "purple"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "len": 1,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "len": 3,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "len": 3,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "len": 1,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "green"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "len": 1,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "len": 1,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "len": 1,
+      "dir": "down-right",
+      "color": "green"
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "len": 3,
+      "dir": "left",
+      "color": "blue"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "len": 3,
+      "dir": "up-right",
+      "color": "blue"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "len": 3,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "len": 3,
+      "dir": "down-right",
+      "color": "blue"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "len": 1,
+      "dir": "down",
+      "color": "blue"
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "len": 1,
+      "dir": "up-left",
+      "color": "blue"
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "len": 1,
+      "dir": "up",
+      "color": "blue"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "len": 1,
+      "dir": "down-left",
+      "color": "blue"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "len": 1,
+      "dir": "left",
+      "color": "blue"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "len": 3,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "len": 1,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "len": 1,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "len": 3,
+      "dir": "down",
+      "color": "blue"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "len": 1,
+      "dir": "up-left",
+      "color": "yellow"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "yellow"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "orange"
+    }
+  ],
+  "meta": {
+    "difficulty": 6,
+    "fSmart": 0.65,
+    "rEarly": 0.859,
+    "pressure": 0,
+    "solverSlotsMin": 3,
+    "jamReachable": true,
+    "solution": [
+      1,
+      2,
+      3,
+      10,
+      12,
+      13,
+      17,
+      23,
+      5,
+      0,
+      16,
+      18,
+      11,
+      19,
+      24,
+      8,
+      26,
+      27,
+      15,
+      20,
+      28,
+      30,
+      31,
+      32,
+      25,
+      6,
+      14,
+      21,
+      33,
+      29,
+      34,
+      22,
+      35,
+      36,
+      37,
+      38,
+      4,
+      7,
+      9
+    ],
+    "family": "Strata",
+    "target": 6.4,
+    "seed": 1244274
+  }
+}

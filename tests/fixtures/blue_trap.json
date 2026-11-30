@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "name": "The blue trap",
+  "grid": { "w": 4, "h": 3, "blocked": [] },
+  "roadCapacity": 2,
+  "picture": {
+    "palette": { "R": "red", "Y": "yellow", "B": "blue" },
+    "rows": [
+      "BBBBBBBBBB",
+      "YYYYYYYYYY",
+      "RRRRRRRRRR"
+    ]
+  },
+  "cars": [
+    { "x": 1, "y": 0, "len": 1, "dir": "up", "color": "red" },
+    { "x": 0, "y": 1, "len": 2, "dir": "right", "color": "yellow" },
+    { "x": 2, "y": 2, "len": 1, "dir": "up", "color": "blue" },
+    { "x": 3, "y": 2, "len": 1, "dir": "down", "color": "blue" }
+  ]
+}

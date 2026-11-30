@@ -1,0 +1,480 @@
+{
+  "id": 39,
+  "name": "Chevrons 39",
+  "grid": {
+    "w": 9,
+    "h": 10,
+    "blocked": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        5,
+        1
+      ]
+    ]
+  },
+  "roadCapacity": 4,
+  "picture": {
+    "w": 180,
+    "h": 149,
+    "palette": {
+      "P": "purple",
+      "Y": "yellow",
+      "W": "white",
+      "G": "green",
+      "R": "red"
+    },
+    "rle": [
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "43G4W86G4W43G",
+      "40G10W80G10W40G",
+      "37G16W74G16W37G",
+      "34G22W68G22W34G",
+      "31G28W62G28W31G",
+      "27G36W54G36W27G",
+      "24G42W48G42W24G",
+      "21G48W42G48W21G",
+      "18G54W36G54W18G",
+      "14G62W28G62W14G",
+      "11G68W22G68W11G",
+      "8G74W16G74W8G",
+      "5G80W10G80W5G",
+      "2G86W4G86W2G",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "180W",
+      "43W4Y86W4Y43W",
+      "40W10Y80W10Y40W",
+      "36W18Y72W18Y36W",
+      "33W24Y66W24Y33W",
+      "29W32Y58W32Y29W",
+      "26W38Y52W38Y26W",
+      "22W45Y45W45Y23W",
+      "19W52Y38W52Y19W",
+      "16W58Y32W58Y16W",
+      "12W66Y24W66Y12W",
+      "9W72Y18W72Y9W",
+      "5W80Y10W80Y5W",
+      "2W86Y4W86Y2W",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "180Y",
+      "43Y4P86Y4P43Y",
+      "39Y12P78Y12P39Y",
+      "35Y20P70Y20P35Y",
+      "31Y28P62Y28P31Y",
+      "27Y36P54Y36P27Y",
+      "22Y46P44Y46P22Y",
+      "18Y54P36Y54P18Y",
+      "14Y62P28Y62P14Y",
+      "10Y70P20Y70P10Y",
+      "6Y78P12Y78P6Y",
+      "2Y86P4Y86P2Y",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "180P",
+      "43P1G3R86P3R1G43P",
+      "39P2G8R2G78P1G9R2G39P",
+      "35P3G15R2G70P2G15R3G35P",
+      "31P4G20R4G62P4G20R4G31P",
+      "27P4G27R5G54P4G27R5G27P",
+      "22P6G34R6G44P6G33R6G23P",
+      "18P8G38R8G36P7G39R8G18P",
+      "14P9G44R9G28P8G45R9G14P",
+      "10P10G50R10G20P9G51R10G10P",
+      "6P10G57R11G12P10G57R11G6P",
+      "2P11G63R12G4P11G63R12G2P",
+      "11G68R21G69R11G",
+      "7G75R15G75R8G",
+      "5G80R9G81R5G",
+      "1G87R3G87R2G",
+      "180R",
+      "180R",
+      "180R",
+      "180R",
+      "180R",
+      "180R",
+      "180R",
+      "43R3G87R3G44R",
+      "40R9G81R9G41R",
+      "37R15G75R15G38R",
+      "34R21G69R21G35R",
+      "31R27G63R27G32R",
+      "28R33G57R33G29R",
+      "25R39G51R39G26R",
+      "23R44G45R45G23R",
+      "19R51G39R51G20R",
+      "16R57G33R57G17R",
+      "13R63G27R63G14R",
+      "10R69G21R69G11R",
+      "7R75G15R75G8R",
+      "4R81G9R81G5R",
+      "1R87G3R87G2R",
+      "180G"
+    ]
+  },
+  "cars": [
+    {
+      "x": 3,
+      "y": 0,
+      "len": 2,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "len": 1,
+      "dir": "down",
+      "color": "yellow"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "len": 2,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "len": 1,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "len": 1,
+      "dir": "up",
+      "color": "green"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "len": 2,
+      "dir": "up-left",
+      "color": "yellow"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "len": 1,
+      "dir": "left",
+      "color": "yellow"
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "len": 1,
+      "dir": "up",
+      "color": "yellow"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "len": 1,
+      "dir": "up-right",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "len": 1,
+      "dir": "up",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "len": 3,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "len": 1,
+      "dir": "down-left",
+      "color": "purple"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "len": 2,
+      "dir": "down",
+      "color": "purple"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "len": 1,
+      "dir": "up-right",
+      "color": "purple"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "len": 2,
+      "dir": "right",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "len": 1,
+      "dir": "right",
+      "color": "red"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "len": 1,
+      "dir": "down",
+      "color": "red"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "len": 1,
+      "dir": "down",
+      "color": "red"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "red"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "len": 2,
+      "dir": "up",
+      "color": "red"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "len": 1,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "len": 1,
+      "dir": "left",
+      "color": "green"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "len": 1,
+      "dir": "down",
+      "color": "green"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "len": 2,
+      "dir": "down",
+      "color": "green"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "len": 1,
+      "dir": "right",
+      "color": "yellow"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "len": 1,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "len": 1,
+      "dir": "down-left",
+      "color": "white"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "len": 1,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "len": 1,
+      "dir": "up-left",
+      "color": "white"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "white"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "len": 1,
+      "dir": "right",
+      "color": "white"
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "len": 2,
+      "dir": "down-left",
+      "color": "white"
+    }
+  ],
+  "meta": {
+    "difficulty": 5.1,
+    "fSmart": 0.5,
+    "rEarly": 0.843,
+    "pressure": 0,
+    "solverSlotsMin": 2,
+    "jamReachable": true,
+    "solution": [
+      24,
+      16,
+      12,
+      14,
+      19,
+      13,
+      3,
+      6,
+      11,
+      20,
+      22,
+      25,
+      27,
+      10,
+      8,
+      28,
+      5,
+      29,
+      0,
+      4,
+      30,
+      23,
+      15,
+      26,
+      1,
+      32,
+      17,
+      33,
+      34,
+      7,
+      9,
+      2,
+      21,
+      18,
+      31
+    ],
+    "family": "Chevrons",
+    "target": 5.1,
+    "seed": 413570
+  }
+}

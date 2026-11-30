@@ -1,0 +1,28 @@
+{
+  "name": "NewProject",
+  "uuid": "ad73f85b-725b-47f1-b585-d9254ae15b9b",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gen:pictures": "node tools/gen-pictures.mjs",
+    "gen:sprites": "node tools/gen-sprites.mjs",
+    "gen:levels": "node tools/gen-levels.mjs",
+    "gen:sfx": "node tools/gen-sfx.mjs",
+    "check:sfx": "node tools/check-sfx.mjs",
+    "build:web": "unset ELECTRON_RUN_AS_NODE; /Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator --project . --build \"configPath=build-config/web-mobile.json\"; code=$?; test $code -eq 0 -o $code -eq 36 && node tools/post-web.mjs",
+    "serve:web": "node tools/serve-web.mjs",
+    "release:web": "npm test && npm run typecheck && npm run build:web",
+    "build:ios": "unset ELECTRON_RUN_AS_NODE; /Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator --project . --build \"configPath=build-config/ios.json\"; code=$?; test $code -eq 0 -o $code -eq 36",
+    "build:android": "unset ELECTRON_RUN_AS_NODE; /Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator --project . --build \"configPath=build-config/android.json\"; code=$?; test $code -eq 0 -o $code -eq 36",
+    "gen:web-icons": "node tools/gen-web-icons.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "22.10.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.9"
+  }
+}
