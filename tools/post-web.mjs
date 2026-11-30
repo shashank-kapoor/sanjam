@@ -16,3 +16,13 @@ cpSync(src, dst, {
     filter: (p) => !/vercel(\.[0-9a-f]+)?\.json$/.test(p),
 });
 console.log('synced web build ->', dst);
+
+// Guard: a .gitignore rule once dropped web/assets/*/native from the commit,
+// which left the deployed game stuck on the splash screen.
+import { execSync } from 'node:child_process';
+const ignored = execSync('git status --porcelain --ignored -- web', { encoding: 'utf-8' })
+    .split('\n').filter((l) => l.startsWith('!!'));
+if (ignored.length > 0) {
+    console.error('web/ contains git-ignored files, the deploy would be incomplete:\n' + ignored.join('\n'));
+    process.exit(1);
+}
