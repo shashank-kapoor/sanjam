@@ -77,3 +77,4 @@ Cocos Creator 3.8.8 project, TypeScript strict, portrait 1080x1920 design, FIXED
 
 - Vercel cannot run Cocos Creator, so the built game is committed. `npm run build:web` builds `build/web-mobile` (git-ignored) and `tools/post-web.mjs` mirrors it into `web/` (tracked). The root `vercel.json` serves `web/` with no install/build step.
 - To ship: `npm run release:web` (tests + typecheck + build), commit the changed `web/` files, push to `main`. Never hand-edit `web/`.
+- Asset cache is deliberately short (1 h, then ETag revalidation). Vercel applies `headers` to 404s too: a year-long `immutable` header once made browsers cache the 404s of a broken deploy, leaving them stuck on the splash screen until site data was cleared.
