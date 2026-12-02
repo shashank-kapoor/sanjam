@@ -360,7 +360,7 @@ export function coinBurst(fromNode: Node, count = 12): void {
 
 /** Frame of a palette colour for small UI flourishes. */
 export function sandColor(name: string): Color {
-    return hexColor({ red: '#E53935', orange: '#FB8C00', yellow: '#FDD835', green: '#43A047', blue: '#1E88E5', purple: '#8E24AA', pink: '#F06292', white: '#F4F1EA' }[name] ?? '#999999');
+    return hexColor({ red: '#D3222A', orange: '#FF7A00', yellow: '#FFD21F', green: '#2E9E3F', blue: '#2D8BE8', purple: '#7B2FB5', pink: '#F79AC0', white: '#F4ECDD' }[name] ?? '#999999');
 }
 
 class Tick extends Component {

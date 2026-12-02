@@ -1,7 +1,7 @@
 import { Color, EventTouch, Graphics, Node, Sprite, Tween, UIOpacity, UITransform, Vec3 } from 'cc';
 import { DIR_VEC } from '../core/types';
 import type { Car, Game } from '../core/Game';
-import { carLocalPos, dirAngle, makeCarNode, setCarAngle, type CarParts } from './CarView';
+import { carLocalPos, makeCarNode, setCarDir, type CarParts } from './CarView';
 import { Mover, Spring } from './motion';
 import { makeSprite } from './sprites';
 import { colorOf, makeNode } from './ui';
@@ -11,8 +11,9 @@ export type TapHandler = (carId: number) => void;
 /** Per-frame animation; returns true when finished. */
 type Anim = (dt: number) => boolean;
 
-const LOT_BG = new Color(0xe6, 0xe3, 0xdc, 255);
-const LOT_LINE = new Color(0xff, 0xff, 0xff, 90);
+const LOT_BG = new Color(0xbf, 0xc4, 0xd1, 255);
+const LOT_KERB = new Color(0xaa, 0xb0, 0xc0, 255);
+const LOT_LINE = new Color(0xb3, 0xb8, 0xc6, 150);
 
 interface CarView { parts: CarParts }
 
@@ -32,6 +33,8 @@ export class LotView {
     private readonly fx = new Set<Anim>();
     private readonly marks = new Map<number, Node>();
     private inputEnabled = true;
+    private sortDirty = false;
+    private lastAnimCount = 0;
 
     constructor(parent: Node, zoneW: number, zoneH: number) {
         this.node = makeNode('Lot', parent, 0, 0, zoneW, zoneH);
@@ -66,7 +69,10 @@ export class LotView {
         const { w, h } = game.board;
         const zoneW = this.node.getComponent(UITransform)!.contentSize.width;
         const zoneH = this.node.getComponent(UITransform)!.contentSize.height;
-        this.cell = Math.min(zoneW / w, zoneH / h) * 0.94;
+        // cell = available/cells where available = zone - kerb ring (16) -
+        // 12 px clearance each side. The extruded wall/shadow of bottom-row
+        // cars (~0.14 cell, capped <16 px) stays inside the 16 px kerb ring.
+        this.cell = Math.min((zoneW - 2 * 28) / w, (zoneH - 2 * 28) / h);
         this.gridW = w * this.cell;
         this.gridH = h * this.cell;
         this.gridNode.getComponent(UITransform)!.setContentSize(this.gridW, this.gridH);
@@ -75,27 +81,27 @@ export class LotView {
 
         const g = this.gridNode.getComponent(Graphics)!;
         g.clear();
-        // rounded lot border behind the asphalt
-        g.fillColor = LOT_BG;
+        // lot panel: one clean rounded-rect kerb ring (radius 28)
+        g.fillColor = LOT_KERB;
         g.roundRect(-this.gridW / 2 - 16, -this.gridH / 2 - 16, this.gridW + 32, this.gridH + 32, 28);
         g.fill();
-        // tiled asphalt inside the grid area — must sit under the car layer
-        const asp = makeSprite(this.gridNode, 'Asphalt', 'asphalt', this.gridW + 20, this.gridH + 20, Sprite.Type.TILED);
+        // tiled asphalt covers exactly the grid — its square corners sit 16 px
+        // inside the panel edge, well clear of the kerb's r28 corner arcs
+        const asp = makeSprite(this.gridNode, 'Asphalt', 'asphalt', this.gridW, this.gridH, Sprite.Type.TILED);
         asp.node.setPosition(0, 0, 0);
         asp.node.setSiblingIndex(0);
-        // faint white parking ticks at cell boundaries
-        g.fillColor = LOT_LINE;
+        // overlay node drawn above the asphalt: parking ticks + inner kerb seam
+        const overlay = makeNode('Kerb', this.gridNode, 0, 0, this.gridW + 32, this.gridH + 32);
+        const og = overlay.addComponent(Graphics);
+        overlay.setSiblingIndex(1);
+        og.fillColor = LOT_LINE;
         for (let x = 1; x < w; x++) {
-            g.fillRect(x * this.cell - this.gridW / 2 - 1.5, -this.gridH / 2, 3, this.gridH);
+            og.fillRect(x * this.cell - this.gridW / 2 - 1.5, -this.gridH / 2, 3, this.gridH);
         }
         for (let y = 1; y < h; y++) {
-            g.fillRect(-this.gridW / 2, y * this.cell - this.gridH / 2 - 1.5, this.gridW, 3);
+            og.fillRect(-this.gridW / 2, y * this.cell - this.gridH / 2 - 1.5, this.gridW, 3);
         }
-        // rounded light border ring over the asphalt edge
-        g.lineWidth = 10;
-        g.strokeColor = LOT_BG;
-        g.roundRect(-this.gridW / 2 - 12, -this.gridH / 2 - 12, this.gridW + 24, this.gridH + 24, 24);
-        g.stroke();
+
         // planters on blocked cells
         for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
@@ -115,7 +121,8 @@ export class LotView {
         const parts = makeCarNode(this.carLayer, `Car${car.id}`, this.cell, car.len, car.color);
         const p = carLocalPos(car, this.cell, this.gridW, this.gridH);
         parts.node.setPosition(p.x, p.y, 0);
-        setCarAngle(parts, dirAngle(car.dir));
+        setCarDir(parts, car.dir);
+        this.sortDirty = true;
         this.carNodes.set(car.id, { parts });
         this.home.set(car.id, { pos: parts.node.position.clone(), scale: parts.node.scale.clone() });
     }
@@ -272,6 +279,7 @@ export class LotView {
         if (!cv || !h) return;
         this.carNodes.delete(car.id);
         this.home.delete(car.id);
+        this.sortDirty = true;
         const v = DIR_VEC[car.dir];
         const node = cv.parts.node;
         const rot = cv.parts.rot;
@@ -369,6 +377,7 @@ export class LotView {
         if (!cv || !h) return;
         this.carNodes.delete(car.id);
         this.home.delete(car.id);
+        this.sortDirty = true;
         const node = cv.parts.node;
         const op = node.getComponent(UIOpacity) ?? node.addComponent(UIOpacity);
         let t = 0;
@@ -430,6 +439,29 @@ export class LotView {
         });
     }
 
+    /**
+     * Cars lower on screen draw later so a car's extruded side wall slides
+     * behind the roof of the car below it. Cars that are bumping/exiting or
+     * otherwise animating draw above parked cars.
+     */
+    private resort(): void {
+        const kids = this.carLayer.children.slice();
+        const moving = new Set<number>();
+        this.anims.forEach((_, id) => moving.add(id));
+        kids.forEach((k) => {
+            const id = parseInt(k.name.slice(3), 10);
+            if (!this.carNodes.has(id)) moving.add(id); // exit/lift: still drawn, no longer parked
+        });
+        const bottom = (n: Node) => n.position.y - n.getComponent(UITransform)!.contentSize.height / 2;
+        kids.sort((a, b) => {
+            const ma = moving.has(parseInt(a.name.slice(3), 10));
+            const mb = moving.has(parseInt(b.name.slice(3), 10));
+            if (ma !== mb) return ma ? 1 : -1;
+            return bottom(a) - bottom(b);
+        });
+        kids.forEach((k, i) => k.setSiblingIndex(i));
+    }
+
     update(dt: number): void {
         this.anims.forEach((a, id) => {
             if (a(dt)) this.anims.delete(id);
@@ -437,5 +469,10 @@ export class LotView {
         this.fx.forEach((f) => {
             if (f(dt)) this.fx.delete(f);
         });
+        if (this.sortDirty || this.lastAnimCount !== this.anims.size) {
+            this.resort();
+            this.lastAnimCount = this.anims.size;
+            this.sortDirty = false;
+        }
     }
 }

@@ -52,11 +52,11 @@ export const ICONS = {
         <circle cx="60" cy="72" r="5" fill="${GOLD_L}"/></svg>`,
     icon_gallery: `${open}
         <rect x="14" y="24" width="100" height="82" rx="12" fill="${WOOD}" stroke="${WOOD_D}" stroke-width="8"/>
-        <rect x="28" y="38" width="72" height="54" rx="6" fill="#F4F1EA"/>
-        <rect x="28" y="38" width="36" height="27" fill="#E53935"/>
-        <rect x="64" y="38" width="36" height="27" fill="#1E88E5"/>
-        <rect x="28" y="65" width="36" height="27" fill="#FDD835"/>
-        <rect x="64" y="65" width="36" height="27" fill="#43A047"/>
+        <rect x="28" y="38" width="72" height="54" rx="6" fill="#F4ECDD"/>
+        <rect x="28" y="38" width="36" height="27" fill="#D3222A"/>
+        <rect x="64" y="38" width="36" height="27" fill="#2D8BE8"/>
+        <rect x="28" y="65" width="36" height="27" fill="#FFD21F"/>
+        <rect x="64" y="65" width="36" height="27" fill="#2E9E3F"/>
         <rect x="28" y="38" width="72" height="54" rx="6" fill="none" stroke="${WOOD_D}" stroke-width="5"/>
         <path d="M20 30 L108 30" stroke="#D9B380" stroke-width="4" opacity="0.8"/></svg>`,
     icon_levels: `${open}

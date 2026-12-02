@@ -1,7 +1,7 @@
 import { Color, Graphics, Label, Node, Sprite, UITransform } from 'cc';
 import type { Car, Game } from '../core/Game';
 import { roadX } from '../core/config';
-import { makeCarNode, setCarAngle, type CarParts } from './CarView';
+import { makeCarNode, setCarDir, type CarParts } from './CarView';
 import { makeSprite, spriteFrame } from './sprites';
 import { darken, DESIGN_W, makeGameLabel, makeLabel, makeNode } from './ui';
 
@@ -81,7 +81,7 @@ export class RoadView {
     spawn(car: Car): void {
         if (!this.carLayer) return;
         const parts = makeCarNode(this.carLayer, `RCar${car.id}`, CELL, car.len, car.color);
-        setCarAngle(parts, 0);
+        setCarDir(parts, 'right');
         parts.node.setPosition(roadX(car.s) - DESIGN_W / 2, 10, 0);
         const pill = makeNode('Pill', parts.node, 0, -this.zoneH * 0.3, 0, 0);
         const inv = 1 / parts.node.scale.x;

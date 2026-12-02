@@ -38,7 +38,7 @@ type Anim = (dt: number) => boolean;
 
 interface Confetti { x: number; y: number; vx: number; vy: number; rot: number; vr: number; w: number; h: number; c: Color }
 
-const CONFETTI_COLORS = ['#E53935', '#FB8C00', '#FDD835', '#43A047', '#1E88E5', '#8E24AA', '#F06292', '#F4F1EA'];
+const CONFETTI_COLORS = ['#D3222A', '#FF7A00', '#FFD21F', '#2E9E3F', '#2D8BE8', '#7B2FB5', '#F79AC0', '#F4ECDD'];
 
 interface BoostBtn {
     node: Node;
@@ -193,17 +193,23 @@ export class GameRoot extends Component implements Screen {
     }
 
     /**
-     * Grids taller than 12 rows get up to 100 extra design px for the lot
-     * zone, taken from the bottom bar (its buttons shrink to >= 96 px), so
-     * cells stay >= 52 px. Other levels keep the standard layout.
+     * The lot zone fills the band between the road's bottom edge and the
+     * dock's top edge with >=12 px clear on both sides (kerb included).
+     * Grids taller than 12 rows borrow up to 100 px from the bottom bar
+     * (its buttons shrink to >= 96 px); LotView clamps the cell size so
+     * the panel never overlaps either neighbour.
      */
     private layoutLotForRows(rows: number): void {
         const extra = rows > 12
             ? Math.max(0, Math.min(100, Math.ceil(rows * 52 / 0.94 - Z_LOT.h)))
             : 0;
         if (this.lotZone && this.lot) {
-            const zh = Z_LOT.h + extra;
-            this.lotZone.setPosition(0, Z_LOT.cy - extra / 2, 0);
+            const roadBot = Z_ROAD.cy - Z_ROAD.h / 2;
+            // dock sprite: fixed height Z_BOT.h-12 at local y -4 inside the
+            // (shrunken, slid-down) bottom bar
+            const dockTop = Z_BOT.cy - extra / 2 - 4 + (Z_BOT.h - 12) / 2;
+            const zh = roadBot - dockTop;
+            this.lotZone.setPosition(0, (roadBot + dockTop) / 2, 0);
             this.lotZone.getComponent(UITransform)!.setContentSize(DESIGN_W, zh);
             this.lot.setZone(DESIGN_W, zh);
         }

@@ -3,10 +3,11 @@ import { makeNode } from './ui';
 
 const frames = new Map<string, SpriteFrame>();
 
+const CAR_HEADS = ['r', 'u', 'd', 'ur', 'dr', 'ul', 'dl', 'l'];
+const CAR_LAYERS = ['shadow', 'under', 'body', 'detail'];
+
 const SPRITES = [
-    'car_1_shadow', 'car_1_under', 'car_1_body', 'car_1_detail',
-    'car_2_shadow', 'car_2_under', 'car_2_body', 'car_2_detail',
-    'car_3_shadow', 'car_3_under', 'car_3_body', 'car_3_detail',
+    ...[1, 2, 3].flatMap((m) => CAR_HEADS.flatMap((h) => CAR_LAYERS.map((l) => `car_${m}_${h}_${l}`))),
     'planter', 'asphalt', 'wood_frame',
     'wordmark',
     'icon_coin', 'icon_heart', 'icon_heart_off', 'icon_gift', 'icon_star',

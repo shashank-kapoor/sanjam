@@ -5,32 +5,40 @@ import type { Car } from '../core/Game';
 import { makeSprite, spriteFrame } from './sprites';
 import { colorOf, makeNode } from './ui';
 
-/** Angle (degrees, CCW) so the car's local +x axis points along dir. */
+/** Angle (degrees, CCW) so the car's forward axis points along dir. */
 export function dirAngle(dir: Dir): number {
     const v = DIR_VEC[dir];
     return Math.atan2(v.dy, v.dx) * 180 / Math.PI;
 }
 
 const SPRITE_CELL = 256; // generator px per grid cell
-const SPRITE_H = 320;
+/** Generator canvas px (square) per model — matches tools/gen-cars.mjs CANVAS. */
+const SPRITE_CANVAS = [0, 500, 660, 820];
+
+const DIR_HEADING: Record<Dir, string> = {
+    right: 'r', up: 'u', down: 'd', left: 'l',
+    'up-right': 'ur', 'down-right': 'dr', 'up-left': 'ul', 'down-left': 'dl',
+};
+const LAYERS = ['shadow', 'under', 'body', 'detail'] as const;
 
 export interface CarParts {
     node: Node;
+    /** Rotated to the heading: bump/exit squash stays axis-aligned with travel. */
     rot: Node;
+    /** Counter-rotation node holding the pre-rendered heading sprites. */
+    unrot: Node;
     body: Sprite;
     shadow: Node;
+    model: number;
+    dir: Dir;
+    layers: Sprite[];
 }
 
-// Screen-space shadow offset (bottom-right) in sprite px — ≈+6,-10 design px at cell 170.
-const SHADOW_OFF_X = 9;
-const SHADOW_OFF_Y = -15;
-
 /**
- * Sprite-layered toy car pointing +x before rotation:
- * outer node (unrotated) holds a `rot` child (set via setCarAngle) containing
- * shadow + under/body(tinted)/detail sprites. The shadow rotates with the body
- * but keeps a fixed screen-space offset toward the bottom-right.
- * `cell` = design px per grid cell; the whole car scales with it.
+ * Sprite-layered toy car: each heading is a separate pre-rendered sprite set
+ * (2.5D extrusion always faces screen-down), so sprites are never rotated.
+ * `rot` still carries dirAngle so directional squash/nudge animations keep
+ * working; `unrot` cancels it for display. `cell` = design px per grid cell.
  */
 export function makeCarNode(
     parent: Node,
@@ -41,32 +49,43 @@ export function makeCarNode(
 ): CarParts {
     const model = Math.max(1, Math.min(3, len));
     const scale = cell / SPRITE_CELL;
-    const natW = len * SPRITE_CELL + 64;
-    const node = makeNode(name, parent, 0, 0, natW * scale, SPRITE_H * scale);
+    const C = SPRITE_CANVAS[model];
+    const node = makeNode(name, parent, 0, 0, C * scale, C * scale);
     node.setScale(scale, scale, 1);
 
-    const rot = makeNode('Rot', node, 0, 0, natW, SPRITE_H);
-    const shadow = makeSprite(rot, 'Shadow', `car_${model}_shadow`, natW, SPRITE_H);
-    makeSprite(rot, 'Under', `car_${model}_under`, natW, SPRITE_H);
-    const body = makeSprite(rot, 'Body', `car_${model}_body`, natW, SPRITE_H);
-    body.sprite.color = colorOf(colorName);
-    makeSprite(rot, 'Detail', `car_${model}_detail`, natW, SPRITE_H);
+    const rot = makeNode('Rot', node, 0, 0, C, C);
+    const unrot = makeNode('Unrot', rot, 0, 0, C, C);
+    const layers = LAYERS.map((l, i) => {
+        const s = makeSprite(unrot, l[0].toUpperCase() + l.slice(1), `car_${model}_r_${l}`, C, C);
+        return s.sprite;
+    });
+    layers[2].color = colorOf(colorName);
 
-    const parts = { node, rot, body: body.sprite, shadow: shadow.node };
-    setCarAngle(parts, 0);
+    const parts: CarParts = {
+        node, rot, unrot,
+        body: layers[2], shadow: layers[0].node,
+        model, dir: 'right', layers,
+    };
+    setCarDir(parts, 'right');
     return parts;
 }
 
-/** Set the car's heading (degrees CCW) and place the shadow so its screen offset stays bottom-right. */
-export function setCarAngle(parts: CarParts, angleDeg: number): void {
-    parts.rot.angle = angleDeg;
-    const r = angleDeg * Math.PI / 180;
-    const c = Math.cos(r), s = Math.sin(r);
-    parts.shadow.setPosition(
-        SHADOW_OFF_X * c + SHADOW_OFF_Y * s,
-        -SHADOW_OFF_X * s + SHADOW_OFF_Y * c,
-        0,
-    );
+/** Select the pre-rendered sprite set for a heading (squash axis = dirAngle). */
+export function setCarDir(parts: CarParts, dir: Dir): void {
+    parts.dir = dir;
+    const a = dirAngle(dir);
+    parts.rot.angle = a;
+    parts.unrot.angle = -a;
+    const h = DIR_HEADING[dir];
+    parts.layers.forEach((sp, i) => {
+        const sf = spriteFrame(`car_${parts.model}_${h}_${LAYERS[i]}`);
+        if (sf) sp.spriteFrame = sf;
+    });
+}
+
+/** Visual tilt (deg, kept small) layered on top of the heading sprite. */
+export function setCarTilt(parts: CarParts, deg: number): void {
+    parts.unrot.angle = -dirAngle(parts.dir) + deg;
 }
 
 /** Place a parked car's node on the lot grid (local coords). */

@@ -11,7 +11,7 @@ const FONT = '/Users/shashank/NewProject/assets/resources/fonts/Baloo2-ExtraBold
 mkdirSync(OUT, { recursive: true });
 mkdirSync(TOOLS_OUT, { recursive: true });
 
-const SAND = ['#E53935', '#FB8C00', '#FDD835', '#43A047', '#1E88E5', '#8E24AA', '#F06292'];
+const SAND = ['#D3222A', '#FF7A00', '#FFD21F', '#2E9E3F', '#2D8BE8', '#7B2FB5', '#F79AC0'];
 const INK = [0x4a, 0x47, 0x42];
 
 function renderPng(svg, font = false) {
@@ -205,15 +205,15 @@ function buildAppIcon() {
     const S = 1024;
     // wavy sand bands (horizontal, gently slanted) + red car top view centred
     let bands = '';
-    const bandCols = [...SAND, '#F4F1EA'];
+    const bandCols = [...SAND, '#F4ECDD'];
     const bh = S / bandCols.length + 30;
     bandCols.forEach((c, i) => {
         const y = i * (S / bandCols.length) - 15;
         bands += `<path d="M-20 ${y} Q 256 ${y + 26} 512 ${y} T 1044 ${y} L1044 ${y + bh} Q 768 ${y + bh - 26} 512 ${y + bh} T -20 ${y + bh} Z" fill="${c}"/>`;
     });
     // the actual model-1 toy car from the sprite set, tinted red, tilted
-    const layer = (n) => `data:image/png;base64,${readFileSync(`${OUT}/car_1_${n}.png`).toString('base64')}`;
-    const red = '#E53935';
+    const layer = (n) => `data:image/png;base64,${readFileSync(`${OUT}/car_1_r_${n}.png`).toString('base64')}`;
+    const red = '#D3222A';
     const tint = `<filter id="red"><feColorMatrix type="matrix" values="${parseInt(red.slice(1, 3), 16) / 255} 0 0 0 0  0 ${parseInt(red.slice(3, 5), 16) / 255} 0 0 0  0 0 ${parseInt(red.slice(5, 7), 16) / 255} 0 0  0 0 0 1 0"/></filter>`;
     const carW = 860, carH = 860;
     const car = `
@@ -223,7 +223,7 @@ function buildAppIcon() {
         <image href="${layer('body')}" x="${-carW / 2}" y="${-carH / 2}" width="${carW}" height="${carH}" filter="url(#red)"/>
         <image href="${layer('detail')}" x="${-carW / 2}" y="${-carH / 2}" width="${carW}" height="${carH}"/>
       </g>`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}"><rect width="${S}" height="${S}" fill="#F4F1EA"/>${bands}${car}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}"><rect width="${S}" height="${S}" fill="#F4ECDD"/>${bands}${car}</svg>`;
     const { data } = decodePng(renderPng(svg));
     // grain jitter per 6-px cell over every opaque pixel
     for (let cy = 0; cy < S; cy += 6) {
