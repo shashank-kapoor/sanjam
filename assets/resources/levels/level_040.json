@@ -218,7 +218,7 @@
       "y": 2,
       "len": 1,
       "dir": "up-right",
-      "color": "white"
+      "color": "green"
     },
     {
       "x": 6,
@@ -267,7 +267,7 @@
       "y": 2,
       "len": 1,
       "dir": "up",
-      "color": "purple"
+      "color": "pink"
     },
     {
       "x": 0,
@@ -327,8 +327,8 @@
     }
   ],
   "meta": {
-    "difficulty": 2.6,
-    "fSmart": 0,
+    "difficulty": 3,
+    "fSmart": 0.1,
     "rEarly": 0.755,
     "pressure": 0,
     "solverSlotsMin": 3,
@@ -342,23 +342,24 @@
       7,
       8,
       9,
-      18,
       10,
-      19,
-      20,
+      18,
       11,
       21,
-      5,
       16,
+      5,
       6,
       12,
-      2,
       15,
       3,
-      13
+      13,
+      19,
+      20,
+      2
     ],
     "family": "Mushroom",
     "target": 3.1,
-    "seed": 421489
+    "seed": 421489,
+    "regions": 13
   }
 }

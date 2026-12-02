@@ -175,21 +175,21 @@
       "y": 3,
       "len": 1,
       "dir": "down",
-      "color": "red"
+      "color": "green"
     },
     {
       "x": 7,
       "y": 0,
       "len": 2,
       "dir": "up",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 1,
       "y": 6,
       "len": 2,
       "dir": "right",
-      "color": "red"
+      "color": "green"
     },
     {
       "x": 6,
@@ -266,7 +266,7 @@
       "y": 8,
       "len": 1,
       "dir": "up",
-      "color": "green"
+      "color": "purple"
     },
     {
       "x": 6,
@@ -280,7 +280,7 @@
       "y": 4,
       "len": 1,
       "dir": "down-left",
-      "color": "green"
+      "color": "purple"
     },
     {
       "x": 6,
@@ -336,14 +336,14 @@
       "y": 0,
       "len": 1,
       "dir": "left",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 7,
       "y": 3,
       "len": 1,
       "dir": "right",
-      "color": "red"
+      "color": "orange"
     },
     {
       "x": 4,
@@ -389,20 +389,20 @@
     }
   ],
   "meta": {
-    "difficulty": 4,
-    "fSmart": 0.3,
-    "rEarly": 0.742,
+    "difficulty": 3.5,
+    "fSmart": 0.15,
+    "rEarly": 0.794,
     "pressure": 0,
     "solverSlotsMin": 2,
     "jamReachable": true,
     "solution": [
       3,
       7,
+      0,
       9,
       11,
       13,
       16,
-      0,
       10,
       2,
       19,
@@ -410,11 +410,11 @@
       18,
       21,
       17,
-      12,
       23,
       24,
-      6,
       25,
+      6,
+      12,
       14,
       22,
       26,
@@ -430,6 +430,7 @@
     ],
     "family": "Chevrons",
     "target": 3.9,
-    "seed": 583433
+    "seed": 583433,
+    "regions": 46
   }
 }

@@ -36,40 +36,40 @@
       "Y": "yellow"
     },
     "rle": [
-      "155O8W17O",
-      "152O14W14O",
-      "150O18W12O",
-      "149O20W11O",
-      "147O24W9O",
-      "146O26W8O",
-      "146O26W8O",
-      "145O28W7O",
-      "144O30W6O",
-      "144O30W6O",
-      "143O32W5O",
-      "143O32W5O",
-      "143O32W5O",
-      "142O34W4O",
-      "142O34W4O",
-      "142O34W4O",
-      "142O34W4O",
-      "142O34W4O",
-      "142O34W4O",
-      "142O34W4O",
-      "142O34W4O",
-      "55O14P74O32W5O",
-      "51O22P70O32W5O",
-      "48O28P67O32W5O",
-      "45O34P65O30W6O",
-      "43O38P63O30W6O",
-      "41O42P62O28W7O",
-      "40O44P62O26W8O",
-      "39O46P61O26W8O",
-      "38O48P61O24W9O",
-      "36O19P5B17P4B7P61O20W11O",
-      "36O18P7B14P8B5P28O16B18O18W12O",
-      "35O18P9B13P8B6P21O28B14O14W14O",
-      "34O19P9B12P10B6P17O34B14O8W17O",
+      "154O11W15O",
+      "151O17W12O",
+      "150O19W11O",
+      "149O21W10O",
+      "147O25W8O",
+      "147O25W8O",
+      "146O27W7O",
+      "145O29W6O",
+      "144O31W5O",
+      "144O31W5O",
+      "144O31W5O",
+      "143O33W4O",
+      "143O33W4O",
+      "143O33W4O",
+      "143O33W4O",
+      "143O33W4O",
+      "142O35W3O",
+      "143O33W4O",
+      "143O33W4O",
+      "143O33W4O",
+      "143O33W4O",
+      "55O14P74O33W4O",
+      "51O22P71O31W5O",
+      "48O28P68O31W5O",
+      "45O34P65O31W5O",
+      "43O38P64O29W6O",
+      "41O42P63O27W7O",
+      "40O44P63O25W8O",
+      "39O46P62O25W8O",
+      "38O48P63O21W10O",
+      "36O19P5B17P4B7P62O19W11O",
+      "36O18P7B14P8B5P28O16B19O17W12O",
+      "35O18P9B13P8B6P21O28B16O11W15O",
+      "34O19P9B12P10B6P17O34B18O1W20O",
       "33O9P6B4P10B12P10B7P13O40B36O",
       "33O8P8B3P10B12P10B7P10O46B33O",
       "32O8P10B3P9B12P10B8P7O50B31O",
@@ -177,21 +177,21 @@
       "y": 0,
       "len": 2,
       "dir": "up",
+      "color": "blue"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "len": 2,
+      "dir": "up",
       "color": "green"
     },
     {
-      "x": 0,
-      "y": 0,
-      "len": 2,
-      "dir": "up",
-      "color": "orange"
-    },
-    {
       "x": 2,
       "y": 3,
       "len": 1,
       "dir": "up",
-      "color": "yellow"
+      "color": "white"
     },
     {
       "x": 1,
@@ -226,7 +226,7 @@
       "y": 5,
       "len": 1,
       "dir": "right",
-      "color": "yellow"
+      "color": "purple"
     },
     {
       "x": 9,
@@ -268,7 +268,7 @@
       "y": 10,
       "len": 1,
       "dir": "right",
-      "color": "blue"
+      "color": "orange"
     },
     {
       "x": 1,
@@ -296,7 +296,7 @@
       "y": 1,
       "len": 1,
       "dir": "down",
-      "color": "blue"
+      "color": "orange"
     },
     {
       "x": 0,
@@ -338,7 +338,7 @@
       "y": 8,
       "len": 1,
       "dir": "right",
-      "color": "orange"
+      "color": "purple"
     },
     {
       "x": 3,
@@ -415,7 +415,7 @@
       "y": 3,
       "len": 1,
       "dir": "right",
-      "color": "orange"
+      "color": "blue"
     },
     {
       "x": 5,
@@ -464,55 +464,55 @@
       "y": 5,
       "len": 1,
       "dir": "right",
-      "color": "yellow"
+      "color": "orange"
     },
     {
       "x": 9,
       "y": 3,
       "len": 1,
       "dir": "right",
-      "color": "purple"
+      "color": "orange"
     },
     {
       "x": 9,
       "y": 5,
       "len": 1,
       "dir": "up-right",
-      "color": "purple"
+      "color": "orange"
     },
     {
       "x": 8,
       "y": 10,
       "len": 1,
       "dir": "right",
-      "color": "purple"
+      "color": "yellow"
     },
     {
       "x": 8,
       "y": 5,
       "len": 2,
       "dir": "down-right",
-      "color": "purple"
+      "color": "white"
     },
     {
       "x": 2,
       "y": 8,
       "len": 3,
       "dir": "up-left",
-      "color": "white"
+      "color": "purple"
     },
     {
       "x": 9,
       "y": 10,
       "len": 1,
       "dir": "right",
-      "color": "white"
+      "color": "yellow"
     }
   ],
   "meta": {
-    "difficulty": 6.5,
-    "fSmart": 0.55,
-    "rEarly": 0.829,
+    "difficulty": 6.6,
+    "fSmart": 0.6,
+    "rEarly": 0.745,
     "pressure": 0.5,
     "solverSlotsMin": 3,
     "jamReachable": true,
@@ -539,29 +539,29 @@
       36,
       37,
       41,
-      43,
-      44,
-      38,
-      46,
-      6,
-      39,
-      35,
-      42,
-      8,
       47,
+      38,
       15,
       4,
       0,
       40,
       19,
+      27,
+      30,
+      46,
+      6,
+      2,
+      43,
+      39,
+      35,
+      44,
+      42,
+      8,
       48,
       45,
+      16,
       23,
       9,
-      2,
-      27,
-      16,
-      30,
       33,
       1,
       14,
@@ -569,6 +569,7 @@
     ],
     "family": "Mushroom",
     "target": 6.7,
-    "seed": 979383
+    "seed": 979383,
+    "regions": 16
   }
 }

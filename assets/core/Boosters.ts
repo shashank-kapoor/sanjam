@@ -20,13 +20,13 @@ export function makeRng(seed: number): () => number {
     };
 }
 
-interface Token { color: string; capacity: number }
+interface Token { len: number; color: string; capacity: number }
 
 /**
  * Shuffle booster, constructive greedy: work on a clone; repeatedly give a
  * randomly picked exit-able parked car a still-unused (color, capacity)
- * token whose colour is currently active in the sand (preferring the
- * colour with the most exposed grains), then tap it and let the road run.
+ * token from the same-length pool whose colour is currently active in the
+ * sand (preferring the colour with the most exposed grains), then tap it.
  * Because tokens are only re-dealt, never fabricated, every reachable win
  * is a legal shuffle plan. Returns null when no restart finds a plan.
  */
@@ -42,7 +42,12 @@ export function planShuffle(
     for (let r = 0; r < restarts; r++) {
         const sim = game.clone();
         sim.drainEvents();
-        const tokens: Token[] = parkedAtCall.map(c => ({ color: c.color, capacity: c.capacity }));
+        const tokensByLen: Token[][] = [[], [], [], []];
+        parkedAtCall.forEach(c => tokensByLen[c.len].push({
+            len: c.len,
+            color: c.color,
+            capacity: c.capacity,
+        }));
         const assign = new Map<number, Token>();
         const taps: number[] = [];
         let ok = true;
@@ -57,7 +62,15 @@ export function planShuffle(
                 .map(c => c.id);
             if (candidates.length === 0) { ok = false; break; }
             const active = sim.picture.activeColors();
-            const activeTokens = tokens.filter(t => active.has(t.color));
+            const candidateLengths = [false, false, false, false];
+            candidates.forEach(id => { candidateLengths[sim.cars[id].len] = true; });
+            const activeTokens: Token[] = [];
+            for (let len = 1; len <= 3; len++) {
+                if (!candidateLengths[len]) continue;
+                tokensByLen[len].forEach(t => {
+                    if (active.has(t.color)) activeTokens.push(t);
+                });
+            }
             // No usable token means nothing more can be collected by any
             // parked car — cars already on the road can't save this either.
             if (activeTokens.length === 0) { ok = false; break; }
@@ -76,8 +89,10 @@ export function planShuffle(
             }
             const pool = activeTokens.filter(t => bestColors.includes(t.color));
             const token = pool[Math.floor(rng() * pool.length)];
-            tokens.splice(tokens.indexOf(token), 1);
-            const id = candidates[Math.floor(rng() * candidates.length)];
+            const tokenPool = tokensByLen[token.len];
+            tokenPool.splice(tokenPool.indexOf(token), 1);
+            const sameLengthCandidates = candidates.filter(id => sim.cars[id].len === token.len);
+            const id = sameLengthCandidates[Math.floor(rng() * sameLengthCandidates.length)];
             const car = sim.cars[id];
             car.color = token.color;
             car.capacity = token.capacity;
@@ -88,7 +103,8 @@ export function planShuffle(
 
         if (!ok) continue;
         // A win implies every parked car exited, so every token was dealt.
-        if (tokens.length !== 0 || assign.size !== parkedAtCall.length) continue;
+        const tokensLeft = tokensByLen.reduce((sum, pool) => sum + pool.length, 0);
+        if (tokensLeft !== 0 || assign.size !== parkedAtCall.length) continue;
         const plan: RecolorPlan = {
             assign: parkedAtCall.map(c => {
                 const t = assign.get(c.id)!;

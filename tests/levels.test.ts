@@ -26,6 +26,19 @@ describe('level files', () => {
             expect(validateLevel(level)).toEqual([]);
         });
 
+        it(`level ${level.id} keeps capacity proportional to car length`, () => {
+            const errors = validateLevel(level);
+            expect(errors.filter(e => e.startsWith('capacity per cell varies too much'))).toEqual([]);
+            const cars = new Game(level).cars;
+            for (let len = 1; len < 3; len++) {
+                const smaller = cars.filter(car => car.len === len).map(car => car.capacity);
+                const larger = cars.filter(car => car.len === len + 1).map(car => car.capacity);
+                if (smaller.length && larger.length) {
+                    expect(Math.max(...smaller)).toBeLessThan(Math.min(...larger));
+                }
+            }
+        });
+
         it(`level ${level.id} picture is hi-res sand art (full-bleed, exact colors)`, () => {
             const rows = specRows(level.picture);
             const w = wide ? 240 : 180;

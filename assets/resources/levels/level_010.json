@@ -245,14 +245,14 @@
       "y": 9,
       "len": 2,
       "dir": "down-right",
-      "color": "orange"
+      "color": "blue"
     },
     {
       "x": 5,
       "y": 0,
       "len": 2,
       "dir": "up",
-      "color": "orange"
+      "color": "blue"
     },
     {
       "x": 0,
@@ -266,7 +266,7 @@
       "y": 1,
       "len": 2,
       "dir": "down",
-      "color": "green"
+      "color": "blue"
     },
     {
       "x": 6,
@@ -280,7 +280,7 @@
       "y": 3,
       "len": 1,
       "dir": "up-left",
-      "color": "green"
+      "color": "blue"
     },
     {
       "x": 3,
@@ -319,18 +319,18 @@
     }
   ],
   "meta": {
-    "difficulty": 6.4,
-    "fSmart": 0.75,
-    "rEarly": 0.414,
+    "difficulty": 7,
+    "fSmart": 0.85,
+    "rEarly": 0.59,
     "pressure": 1,
     "solverSlotsMin": 4,
     "jamReachable": true,
     "solution": [
       12,
-      13,
       2,
       10,
       6,
+      13,
       15,
       16,
       3,
@@ -343,10 +343,10 @@
       14,
       1,
       20,
+      11,
       17,
       0,
-      4,
-      11
+      4
     ]
   }
 }

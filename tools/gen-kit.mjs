@@ -7,8 +7,11 @@
 // across the upper ~45%, a darker bottom lip, and a baked soft drop shadow.
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const OUT = '/Users/shashank/NewProject/assets/resources/sprites';
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const OUT = join(ROOT, 'assets', 'resources', 'sprites');
 mkdirSync(OUT, { recursive: true });
 
 function render(svg, path) {

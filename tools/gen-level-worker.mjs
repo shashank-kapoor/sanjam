@@ -21,7 +21,8 @@ const t0 = Date.now();
 if (args.meta !== undefined) {
     const id = Number(args.meta);
     const level = JSON.parse(readFileSync(file(id), 'utf8'));
-    const meta = fullMeta(id, level);
+    const oldMeta = level.meta ?? {};
+    const meta = { ...oldMeta, ...fullMeta(id, level, oldMeta) };
     delete meta.solvable; // validity lives in the tests, not the file
     delete meta.solverNodes;
     level.meta = meta;

@@ -35,7 +35,7 @@ Cocos Creator 3.8.8 project, TypeScript strict, portrait 1080x1920 design, FIXED
 ## Rules notes
 
 - The Rules Spec (`/tmp/pj/rules.txt`) is authoritative: moving road loop, per-column sand stack (lowest grain exposed), capacity = `floor(grains/Σlen)*len` with remainder to the longest car, jam = road full of non-collectors for a full lap, win checked before jam.
-- Level validity checks 1–5 live in `assets/core/Level.ts`; check 6 is the solver (`tests/levels.test.ts` runs it over every level).
+- Level validity checks 1–5 and 7 live in `assets/core/Level.ts`; check 6 is the solver (`tests/levels.test.ts` runs it over every level). Check 7 requires `max(u_c)/min(u_c) ≤ 1.4`, where `u_c = floor(grains_c / totalCarLength_c)`.
 
 ## Rules amendments (granular sand)
 
@@ -49,8 +49,8 @@ Cocos Creator 3.8.8 project, TypeScript strict, portrait 1080x1920 design, FIXED
 ## Rules amendments (boosters, Stage A)
 
 - `spot` — `game.addRoadSpot()`: one extra road slot per attempt (separate `boosterSpots` pool so it stacks with `continueWithExtraSpot`).
-- `shuffle` — colour RE-DEAL, not a position shuffle: `planShuffle` (in `core/Boosters.ts`) plays a winning game on a clone, re-dealing each exiting parked car an unused token of an active colour; `game.applyRecolor(plan.assign)` then mutates each car's `color`+`capacity` pair. Per-colour totals are preserved (validated by multiset check).
-- `swap` — `game.swapColors(a,b)`: two parked cars trade colours AND capacities, so per-colour grain totals stay conserved.
+- `shuffle` — colour RE-DEAL, not a position shuffle: `planShuffle` (in `core/Boosters.ts`) plays a winning game on a clone, re-dealing each exiting parked car an unused token of an active colour from the same car-length pool; `game.applyRecolor(plan.assign)` then mutates each car's `color`+`capacity` pair. Per-colour totals are preserved (validated by multiset check).
+- `swap` — `game.swapColors(a,b)`: two parked cars of the same length trade colours AND capacities, so per-colour grain totals stay conserved without changing length proportionality.
 - `lift` — `game.lift(id)` removes a parked car exactly like an exit tap minus the path check, but requires a free road spot first (`spotsHeld < roadCapacity`).
 - `Car.color`/`capacity` are mutable and `game.mutated` marks the sim as booster-touched (solver hints then always use the live solver). Car visuals must read colour/capacity live from `game.cars[id]`.
 - Version label: v0.4.0.
@@ -60,7 +60,7 @@ Cocos Creator 3.8.8 project, TypeScript strict, portrait 1080x1920 design, FIXED
 - `tools/art/` — seeded scene generator (`generateScene(seed, colors)` → full-bleed 180×(120–150) rows, 16 families in `families.mjs`, primitives rasterised by `raster.mjs`; every colour ≥ 2.5% coverage).
 - `tools/gen/lot.mjs` — backward lot construction (place cars only where footprint+exit path are free; reversed placement order is a guaranteed exit order).
 - `tools/gen/curve.mjs` — exact difficulty curve/targets and starting params for n=11..100.
-- `tools/gen/level.mjs` — art + lot + proportional colour quotas; baseline hardness `hardFrac = u·(0.7+0.12·attempts)` gives the first share of the exit order the deepest colours; `harden()` swap-searches (biased early↔late exit-order pairs) steering the cheap score at `target − extrasEstimate` (rEarly+pressure estimated once per attempt); the FULL score decides acceptance (±0.6, ≤12 attempts, closest flagged).
+- `tools/gen/level.mjs` — art + lot + car-length colour quotas (`L*_c = g_c/G · Ltot`); baseline hardness `hardFrac = u·(0.7+0.12·attempts)` gives the first share of the exit order the deepest colours; `harden()` swap-searches equal-length cars (biased early↔late exit-order pairs) steering the cheap score at `target − extrasEstimate` (rEarly+pressure estimated once per attempt); the FULL score decides acceptance (±0.6, ≤12 attempts, closest flagged).
 - `npm run gen:levels -- --from A --to B [--jobs N]` — parallel worker-per-level; `--meta` recomputes meta only. Deterministic for a given level id.
 - `tools/art-sheet.mjs` — contact sheets (25/sheet) to `/tmp/pj/levels/`.
 - Picture format: `picture.rle` (one `<count><char>` string per row, top first) alongside `rows`.
