@@ -192,22 +192,46 @@
       "len": 1,
       "dir": "left",
       "color": "blue"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "red"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "len": 1,
+      "dir": "left",
+      "color": "purple"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "len": 1,
+      "dir": "up",
+      "color": "green"
     }
   ],
   "meta": {
-    "difficulty": 3.8,
-    "fSmart": 0.25,
-    "rEarly": 0.15,
-    "pressure": 1,
-    "solverSlotsMin": 3,
+    "difficulty": 3.6,
+    "fSmart": 0.3,
+    "rEarly": 0.322,
+    "pressure": 0.5,
+    "solverSlotsMin": 2,
     "jamReachable": true,
     "solution": [
       0,
       2,
+      4,
+      6,
       5,
       3,
       1,
-      4
+      7,
+      8
     ]
   }
 }

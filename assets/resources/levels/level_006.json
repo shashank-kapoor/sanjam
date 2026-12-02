@@ -211,26 +211,26 @@
       "y": 0,
       "len": 1,
       "dir": "right",
-      "color": "purple"
+      "color": "blue"
     }
   ],
   "meta": {
     "difficulty": 1.5,
     "fSmart": 0,
-    "rEarly": 0.167,
+    "rEarly": 0.2,
     "pressure": 0,
     "solverSlotsMin": 2,
     "jamReachable": true,
     "solution": [
       0,
       3,
+      8,
+      1,
       2,
       4,
       5,
       6,
-      7,
-      8,
-      1
+      7
     ]
   }
 }

@@ -1,41 +1,134 @@
 {
   "id": 66,
-  "name": "Seascape 66",
+  "name": "Sunset 66",
   "grid": {
     "w": 9,
     "h": 11,
     "blocked": [
       [
-        3,
-        1
-      ],
-      [
-        3,
-        6
+        6,
+        5
       ],
       [
         8,
-        1
+        9
       ],
       [
-        4,
-        10
+        1,
+        0
+      ],
+      [
+        8,
+        8
       ]
     ]
   },
   "roadCapacity": 5,
   "picture": {
     "w": 180,
-    "h": 125,
+    "h": 148,
     "palette": {
-      "P": "purple",
-      "Y": "yellow",
-      "G": "green",
+      "N": "pink",
+      "B": "blue",
       "O": "orange",
       "W": "white",
-      "N": "pink"
+      "P": "purple",
+      "G": "green"
     },
     "rle": [
+      "180O",
+      "180O",
+      "38O1W141O",
+      "32O13W135O",
+      "30O17W133O",
+      "28O21W131O",
+      "27O23W130O",
+      "26O25W129O",
+      "25O27W128O",
+      "24O29W127O",
+      "23O31W126O",
+      "22O33W125O",
+      "22O33W125O",
+      "21O35W124O",
+      "21O35W29O1N94O",
+      "20O37W22O13N88O",
+      "20O37W20O17N86O",
+      "20O37W18O21N84O",
+      "20O37W17O23N83O",
+      "20O37W16O25N82O",
+      "20O37W15O27N81O",
+      "19O39W13O29N80O",
+      "20O37W13O31N79O",
+      "20O37W12O33N78O",
+      "20O37W12O33N78O",
+      "20O37W2P9O35N77O",
+      "20O37W4P7O35N77O",
+      "20O37W6P4O37N76O",
+      "21O35W8P3O37N76O",
+      "21O35W10P1O37N76O",
+      "22O33W12P37N76O",
+      "22O33W12P37N76O",
+      "23O31W13P37N76O",
+      "24O29W13P39N75O",
+      "25O27W15P37N76O",
+      "26O25W16P37N76O",
+      "27O23W17P37N76O",
+      "28O21W18P37N76O",
+      "30O17W20P37N76O",
+      "29O3P13W22P37N76O",
+      "29O9P1W29P35N77O",
+      "29O39P35N77O",
+      "28O41P33N6O14N58O",
+      "28O41P60N51O",
+      "28O42P62N48O",
+      "28O43P64N45O",
+      "28O44P64N44O",
+      "28O45P64N43O",
+      "28O46P63N43O",
+      "28O46P1O61N3W41O",
+      "28O46P3O17N1O40N7W38O",
+      "28O46P5O13N5O36N11W36O",
+      "29O44P12O1N14O30N14W36O",
+      "29O44P32O20N18W37O",
+      "29O44P35O32W40O",
+      "30O42P41O22W45O",
+      "30O42P108O",
+      "30O42P108O",
+      "31O40P109O",
+      "32O38P110O",
+      "32O38P110O",
+      "33O36P111O",
+      "34O34P112O",
+      "35O32P113O",
+      "36O30P114O",
+      "37O28P115O",
+      "38O26P116O",
+      "40O22P118O",
+      "42O18P120O",
+      "45O12P123O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "180O",
+      "79O14G87O",
+      "76O20G84O",
+      "73O26G81O",
+      "13O21G37O30G37O20G15O7G",
+      "38G30O36G30O46G",
+      "42G24O40G24O50G",
+      "46G17O47G16O54G",
+      "52G5O58G4O61G",
       "180G",
       "180G",
       "180G",
@@ -47,511 +140,330 @@
       "180G",
       "180G",
       "180G",
-      "132G12O36G",
-      "130G16O34G",
-      "41G8P79G20O32G",
-      "38G14P74G24O30G",
-      "36G18P71G26O29G",
-      "35G20P69G28O28G",
-      "33G24P66G30O27G",
-      "32G26P65G30O27G",
-      "32G26P64G32O26G",
-      "31G28P62G34O25G",
-      "30G30P61G34O25G",
-      "30G30P60G36O24G",
-      "29G32P59G36O24G",
-      "29G32P59G36O24G",
-      "29G32P1W57G38O23G",
-      "28G34P57G38O23G",
-      "28G34P57G38O23G",
-      "28G34P57G38O23G",
-      "28G34P2G4W51G38O23G",
-      "28G34P2G4W51G38O23G",
-      "28G34P2G4W51G38O23G",
-      "28G34P2G4W51G38O23G",
-      "28G34P2G4W2G1W48G38O23G",
-      "29G32P1W2G4W2G2W48G36O24G",
-      "29G32P1W2G4W2G3W47G36O24G",
-      "29G32P1W2G4W2G4W46G36O24G",
-      "30G30P2W2G4W2G5W46G34O25G",
-      "30G30P2W2G4W2G5W46G34O25G",
-      "31G28P3W2G4W2G6W46G32O26G",
-      "32G26P4W2G4W2G7W46G30O27G",
-      "32G26P4W2G4W2G8W45G30O27G",
-      "33G24P5W2G4W2G9W45G28O28G",
-      "35G20P7W2G4W2G10W45G26O29G",
-      "36G18P8W2G4W2G10W46G24O30G",
-      "38G14P10W2G4W2G11W47G20O32G",
-      "41G8P9W8Y2W2G12W48G16O34G",
-      "45G10W14Y1G13W49G12O36G",
-      "44G9W18Y13W96G",
-      "43G9W20Y13W95G",
-      "43G7W24Y11W95G",
-      "42G7W26Y11W94G",
-      "41G8W26Y12W93G",
-      "41G7W28Y12W92G",
-      "40G7W30Y12W91G",
-      "39G8W30Y13W90G",
-      "38G8W32Y12W90G",
-      "38G8W32Y13W89G",
-      "37G9W32Y14W88G",
-      "36G9W34Y14W87G",
-      "35G10W34Y15W86G",
-      "35G10W34Y16W85G",
-      "34G11W34Y16W85G",
-      "33G12W34Y17W84G",
-      "33G12W34Y18W83G",
-      "32G13W34Y19W82G",
-      "31G14W34Y20W81G",
-      "30G16W32Y22W80G",
-      "38G8W32Y14W88G",
-      "46G32Y102G",
-      "47G30Y40G5N58G",
-      "47G30Y37G11N38G6N11G",
-      "26G22W28Y30W6G14N34G12N8G",
-      "2N25G22W26Y30W6G17N30G16N6G",
-      "3N25G21W26Y29W5G20N28G19N4G",
-      "4N24G22W24Y30W4G22N26G21N3G",
-      "6N21G2N23W20Y31W4G25N22G25N1G",
-      "7N18G5N23W18Y31W3G28N20G27N",
-      "9N14G7N25W14Y33W2G30N18G28N",
-      "11N10G10N27W8Y35W1G34N14G30N",
-      "14N4G14N68W37N11G32N",
-      "32N68W40N6G34N",
-      "33N66W81N",
-      "34N64W82N",
-      "34N64W82N",
-      "35N62W83N",
-      "36N60W84N",
-      "36N60W84N",
-      "37N58W85N",
-      "38N56W34N12Y40N",
-      "123N22Y35N",
-      "121N26Y33N",
-      "119N30Y31N",
-      "118N32Y30N",
-      "117N34Y29N",
-      "117N34Y29N",
-      "21N10P86N34Y29N",
-      "17N18P82N34Y29N",
-      "16N20P82N32Y30N",
-      "15N22P82N30Y31N",
-      "14N24P83N26Y33N",
-      "14N24P85N22Y35N",
-      "15N22P91N12Y40N",
-      "16N20P144N",
-      "17N18P145N",
-      "21N10P149N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N",
-      "180N"
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "180G",
+      "18B53G18B54G17B20G",
+      "22B45G26B46G25B16G",
+      "25B39G32B39G33B12G",
+      "28B33G39B32G39B9G",
+      "32B25G46B26G45B6G",
+      "36B17G54B18G53B2G",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B",
+      "180B"
     ]
   },
   "cars": [
     {
-      "x": 8,
-      "y": 3,
+      "x": 2,
+      "y": 6,
+      "len": 1,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 3,
+      "y": 2,
       "len": 1,
       "dir": "left",
-      "color": "white"
+      "color": "green"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "len": 3,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "len": 2,
+      "dir": "down-left",
+      "color": "blue"
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "len": 2,
+      "dir": "right",
+      "color": "blue"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "len": 2,
+      "dir": "up",
+      "color": "blue"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "len": 2,
+      "dir": "up",
+      "color": "blue"
     },
     {
       "x": 4,
       "y": 1,
       "len": 2,
-      "dir": "down-left",
-      "color": "white"
-    },
-    {
-      "x": 8,
-      "y": 9,
-      "len": 1,
       "dir": "right",
-      "color": "white"
+      "color": "green"
     },
     {
       "x": 0,
-      "y": 6,
-      "len": 1,
-      "dir": "up",
-      "color": "yellow"
-    },
-    {
-      "x": 4,
-      "y": 9,
-      "len": 2,
-      "dir": "left",
-      "color": "yellow"
-    },
-    {
-      "x": 7,
       "y": 7,
       "len": 1,
       "dir": "down",
-      "color": "yellow"
+      "color": "green"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "len": 3,
+      "dir": "up-left",
+      "color": "green"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "len": 1,
+      "dir": "up-left",
+      "color": "orange"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "len": 2,
+      "dir": "right",
+      "color": "green"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "len": 3,
+      "dir": "right",
+      "color": "purple"
     },
     {
       "x": 7,
       "y": 4,
       "len": 1,
       "dir": "right",
-      "color": "pink"
+      "color": "orange"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "len": 2,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "len": 1,
+      "dir": "up-right",
+      "color": "orange"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "len": 2,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "len": 3,
+      "dir": "left",
+      "color": "orange"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "len": 3,
+      "dir": "up",
+      "color": "orange"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "len": 3,
+      "dir": "left",
+      "color": "orange"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "len": 1,
+      "dir": "down-left",
+      "color": "orange"
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "len": 2,
+      "dir": "up",
+      "color": "orange"
     },
     {
       "x": 5,
       "y": 3,
-      "len": 1,
-      "dir": "left",
-      "color": "pink"
-    },
-    {
-      "x": 8,
-      "y": 2,
       "len": 1,
       "dir": "down-right",
-      "color": "pink"
+      "color": "orange"
     },
     {
-      "x": 1,
-      "y": 4,
-      "len": 1,
-      "dir": "up-left",
-      "color": "pink"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "len": 3,
-      "dir": "left",
-      "color": "pink"
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "len": 1,
-      "dir": "left",
-      "color": "pink"
-    },
-    {
-      "x": 4,
-      "y": 0,
-      "len": 2,
-      "dir": "right",
-      "color": "pink"
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "len": 1,
-      "dir": "left",
-      "color": "pink"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "len": 3,
-      "dir": "right",
-      "color": "pink"
-    },
-    {
-      "x": 5,
+      "x": 6,
       "y": 7,
       "len": 1,
-      "dir": "left",
-      "color": "pink"
+      "dir": "right",
+      "color": "orange"
     },
     {
       "x": 8,
       "y": 6,
       "len": 1,
       "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "len": 1,
+      "dir": "right",
+      "color": "orange"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "len": 1,
+      "dir": "right",
+      "color": "pink"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "len": 1,
+      "dir": "up-left",
       "color": "pink"
     },
     {
       "x": 2,
-      "y": 6,
+      "y": 7,
       "len": 1,
-      "dir": "up",
-      "color": "pink"
-    },
-    {
-      "x": 3,
-      "y": 8,
-      "len": 1,
-      "dir": "left",
+      "dir": "down-left",
       "color": "pink"
     },
     {
       "x": 2,
       "y": 0,
       "len": 1,
-      "dir": "left",
-      "color": "pink"
-    },
-    {
-      "x": 2,
-      "y": 10,
-      "len": 1,
-      "dir": "left",
-      "color": "pink"
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "len": 2,
       "dir": "down",
       "color": "white"
     },
     {
-      "x": 6,
-      "y": 2,
-      "len": 1,
-      "dir": "down",
-      "color": "purple"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "len": 3,
-      "dir": "left",
-      "color": "purple"
-    },
-    {
-      "x": 6,
-      "y": 9,
-      "len": 1,
-      "dir": "up",
-      "color": "green"
-    },
-    {
-      "x": 1,
-      "y": 0,
-      "len": 1,
-      "dir": "down",
-      "color": "green"
-    },
-    {
-      "x": 6,
-      "y": 0,
-      "len": 1,
-      "dir": "down",
-      "color": "green"
-    },
-    {
-      "x": 0,
-      "y": 0,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 7,
-      "y": 0,
-      "len": 1,
-      "dir": "right",
-      "color": "green"
-    },
-    {
-      "x": 0,
-      "y": 8,
-      "len": 1,
-      "dir": "down-left",
-      "color": "green"
-    },
-    {
-      "x": 0,
-      "y": 10,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
       "x": 2,
       "y": 9,
       "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "len": 1,
       "dir": "up",
-      "color": "green"
-    },
-    {
-      "x": 7,
-      "y": 8,
-      "len": 1,
-      "dir": "right",
-      "color": "green"
-    },
-    {
-      "x": 0,
-      "y": 9,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 6,
-      "y": 10,
-      "len": 2,
-      "dir": "right",
-      "color": "green"
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 5,
-      "y": 10,
-      "len": 1,
-      "dir": "up",
-      "color": "green"
-    },
-    {
-      "x": 8,
-      "y": 8,
-      "len": 1,
-      "dir": "right",
-      "color": "green"
+      "color": "white"
     },
     {
       "x": 8,
       "y": 0,
       "len": 1,
-      "dir": "right",
-      "color": "green"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "len": 1,
-      "dir": "right",
-      "color": "green"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "len": 1,
-      "dir": "left",
-      "color": "green"
-    },
-    {
-      "x": 8,
-      "y": 10,
-      "len": 1,
-      "dir": "right",
-      "color": "green"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "len": 1,
       "dir": "down-left",
-      "color": "orange"
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "len": 3,
-      "dir": "up-left",
-      "color": "orange"
+      "color": "white"
     }
   ],
   "meta": {
-    "difficulty": 5.5,
-    "fSmart": 0.5,
-    "rEarly": 0.749,
+    "difficulty": 6.5,
+    "fSmart": 0.85,
+    "rEarly": 0.839,
     "pressure": 0,
     "solverSlotsMin": 3,
     "jamReachable": true,
     "solution": [
-      6,
-      8,
-      10,
-      16,
-      1,
-      14,
-      2,
-      25,
-      21,
-      13,
-      26,
-      22,
-      27,
-      19,
-      29,
-      18,
-      11,
-      30,
-      20,
-      33,
-      35,
-      3,
-      32,
       4,
-      37,
-      38,
-      39,
-      34,
-      40,
-      28,
-      12,
+      1,
       5,
-      42,
-      43,
+      10,
+      12,
       17,
-      41,
-      31,
-      15,
-      44,
-      45,
-      9,
-      36,
-      24,
-      46,
       7,
-      0,
-      23
+      25,
+      11,
+      16,
+      14,
+      30,
+      27,
+      31,
+      13,
+      32,
+      2,
+      15,
+      6,
+      18,
+      20,
+      21,
+      8,
+      22,
+      23,
+      24,
+      26,
+      28,
+      19,
+      3,
+      29,
+      9,
+      0
     ],
-    "family": "Seascape",
+    "family": "Sunset",
     "target": 6,
-    "seed": 732112
+    "seed": 1046299,
+    "regions": 7
   }
 }

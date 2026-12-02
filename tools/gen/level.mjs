@@ -97,28 +97,13 @@ function extrasEstimate(level) {
     return 9 * 0.15 * (early / runs) + 9 * 0.15 * pressure;
 }
 
-/** Quotas: cars per colour proportional to grain share, min 1. */
-function colourQuotas(counts, carCount) {
+/** Target car length per colour proportional to its share of the picture. */
+function colourLengthQuotas(counts, totalLength) {
     const total = [...counts.values()].reduce((a, b) => a + b, 0);
-    const entries = [...counts.entries()];
-    const quotas = entries.map(([c, g]) => {
-        const exact = (g / total) * carCount;
-        return { c, exact, q: Math.max(1, Math.floor(exact)) };
-    });
-    let sum = quotas.reduce((a, e) => a + e.q, 0);
-    // distribute the remainder to largest fractional parts
-    while (sum < carCount) {
-        quotas.sort((a, b) => (b.exact - b.q) - (a.exact - a.q));
-        quotas[0].q++;
-        sum++;
-    }
-    while (sum > carCount) {
-        quotas.sort((a, b) => b.q - a.q);
-        const e = quotas.find(q => q.q > 1);
-        if (!e) break;
-        e.q--; sum--;
-    }
-    return quotas;
+    return [...counts.entries()].map(([c, grains]) => ({
+        c,
+        target: (grains / total) * totalLength,
+    }));
 }
 
 function assignColours(cars, exitOrder, quotas, depth, hardFrac) {
@@ -128,23 +113,26 @@ function assignColours(cars, exitOrder, quotas, depth, hardFrac) {
     // bottom colours (easy end). hardFrac 0 = fully easy, 1 = fully hard.
     const byDepth = quotas.slice().sort((a, b) => depth.get(a.c) - depth.get(b.c));
     const hardOrder = byDepth.slice().reverse();
-    const rem = new Map(quotas.map(q => [q.c, q.q]));
-    const take = (order) => {
-        for (const e of order) {
-            if ((rem.get(e.c) ?? 0) > 0) {
-                rem.set(e.c, rem.get(e.c) - 1);
-                return e.c;
-            }
-        }
-        return null;
-    };
+    const rem = new Map(quotas.map(q => [q.c, q.target]));
+    const carCounts = new Map(quotas.map(q => [q.c, 0]));
     const colors = new Array(cars.length);
     const n = exitOrder.length;
+    if (quotas.length > n) throw new Error('not enough cars to assign every picture colour');
     const k = Math.round(hardFrac * n);
     for (let at = 0; at < n; at++) {
+        const carId = exitOrder[at];
+        const car = cars[carId];
         const hard = at < k;
-        colors[exitOrder[at]] = take(hard ? hardOrder : byDepth) ??
-            take(hard ? byDepth : hardOrder);
+        const preferred = hard ? hardOrder : byDepth;
+        const missing = new Set(quotas.filter(q => carCounts.get(q.c) === 0).map(q => q.c));
+        const choices = n - at <= missing.size
+            ? preferred.filter(q => missing.has(q.c))
+            : preferred;
+        const selected = choices.find(q => rem.get(q.c) >= car.len - 0.5) ??
+            choices.reduce((best, q) => rem.get(q.c) > rem.get(best.c) ? q : best);
+        colors[carId] = selected.c;
+        rem.set(selected.c, rem.get(selected.c) - car.len);
+        carCounts.set(selected.c, carCounts.get(selected.c) + 1);
     }
     return colors;
 }
@@ -152,7 +140,8 @@ function assignColours(cars, exitOrder, quotas, depth, hardFrac) {
 function buildLevel(id, name, params, lot, scene, hardFrac) {
     const exitOrder = lot.cars.map((_, i) => lot.cars.length - 1 - i); // reverse placement
     const counts = countGrains(scene.rows, scene.palette);
-    const quotas = colourQuotas(counts, lot.cars.length);
+    const totalLength = lot.cars.reduce((sum, car) => sum + car.len, 0);
+    const quotas = colourLengthQuotas(counts, totalLength);
     const depth = meanDepth(scene.rows, scene.palette, scene.h);
     const colorsArr = assignColours(lot.cars, exitOrder, quotas, depth, hardFrac);
     const cars = lot.cars.map((c, i) => ({ ...c, color: colorsArr[i] }));
@@ -182,15 +171,21 @@ function harden(level, cheapTarget, rng, score0, exitOrder) {
     const late = exitOrder.slice(Math.floor((2 * n) / 3));
     while (evals < MAX_SWAP_EVALS && stale < 12 && Math.abs(best.score - cheapTarget) > 0.6) {
         evals++;
-        let i, j;
+        let pairs = [];
         if (evals % 2 === 0 && early.length > 0 && late.length > 0) {
-            i = early[Math.floor(rng() * early.length)];
-            j = late[Math.floor(rng() * late.length)];
-        } else {
-            i = Math.floor(rng() * cars.length);
-            j = Math.floor(rng() * cars.length);
+            early.forEach(i => late.forEach(j => {
+                if (cars[i].len === cars[j].len && cars[i].color !== cars[j].color) pairs.push([i, j]);
+            }));
         }
-        if (j === i || cars[i].color === cars[j].color) continue;
+        if (pairs.length === 0) {
+            for (let i = 0; i < cars.length; i++) {
+                for (let j = i + 1; j < cars.length; j++) {
+                    if (cars[i].len === cars[j].len && cars[i].color !== cars[j].color) pairs.push([i, j]);
+                }
+            }
+        }
+        if (pairs.length === 0) break;
+        const [i, j] = pairs[Math.floor(rng() * pairs.length)];
         [cars[i].color, cars[j].color] = [cars[j].color, cars[i].color];
         const errs = validateLevel(level);
         const s = errs.length === 0 ? cheapScore(level) : { solvable: false, score: 10 };

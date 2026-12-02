@@ -317,28 +317,28 @@
       "y": 6,
       "len": 3,
       "dir": "left",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 5,
       "y": 13,
       "len": 1,
       "dir": "up",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 3,
       "y": 5,
       "len": 2,
       "dir": "left",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 6,
       "y": 8,
       "len": 2,
       "dir": "down-right",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 2,
@@ -352,21 +352,21 @@
       "y": 13,
       "len": 1,
       "dir": "up",
-      "color": "red"
+      "color": "orange"
     },
     {
       "x": 11,
       "y": 1,
       "len": 1,
       "dir": "up-right",
-      "color": "red"
+      "color": "orange"
     },
     {
       "x": 9,
       "y": 5,
       "len": 1,
       "dir": "right",
-      "color": "red"
+      "color": "orange"
     },
     {
       "x": 9,
@@ -380,21 +380,21 @@
       "y": 3,
       "len": 3,
       "dir": "down",
-      "color": "pink"
+      "color": "orange"
     },
     {
       "x": 3,
       "y": 2,
       "len": 2,
       "dir": "left",
-      "color": "pink"
+      "color": "red"
     },
     {
       "x": 8,
       "y": 12,
       "len": 2,
       "dir": "left",
-      "color": "pink"
+      "color": "red"
     },
     {
       "x": 4,
@@ -422,28 +422,28 @@
       "y": 4,
       "len": 1,
       "dir": "right",
-      "color": "pink"
+      "color": "purple"
     },
     {
       "x": 6,
       "y": 6,
       "len": 1,
       "dir": "up-left",
-      "color": "purple"
+      "color": "blue"
     },
     {
       "x": 8,
       "y": 3,
       "len": 3,
       "dir": "right",
-      "color": "purple"
+      "color": "pink"
     },
     {
       "x": 1,
       "y": 12,
       "len": 2,
       "dir": "left",
-      "color": "purple"
+      "color": "pink"
     },
     {
       "x": 4,
@@ -457,7 +457,7 @@
       "y": 1,
       "len": 1,
       "dir": "down",
-      "color": "purple"
+      "color": "blue"
     },
     {
       "x": 2,
@@ -471,7 +471,7 @@
       "y": 9,
       "len": 3,
       "dir": "up",
-      "color": "blue"
+      "color": "purple"
     },
     {
       "x": 8,
@@ -762,33 +762,34 @@
     }
   ],
   "meta": {
-    "difficulty": 8.1,
-    "fSmart": 0.75,
-    "rEarly": 0.781,
-    "pressure": 0.5,
-    "solverSlotsMin": 4,
+    "difficulty": 8,
+    "fSmart": 0.95,
+    "rEarly": 0.628,
+    "pressure": 0,
+    "solverSlotsMin": 3,
     "jamReachable": true,
     "solution": [
       38,
-      11,
       15,
-      28,
-      16,
       36,
       5,
       7,
+      11,
       18,
-      22,
-      39,
       29,
-      43,
-      27,
       31,
-      26,
+      39,
+      43,
       46,
+      12,
+      22,
+      27,
+      28,
       37,
       47,
       48,
+      10,
+      26,
       49,
       53,
       54,
@@ -804,8 +805,8 @@
       8,
       40,
       41,
-      10,
-      12,
+      14,
+      16,
       58,
       52,
       61,
@@ -834,15 +835,14 @@
       19,
       2,
       44,
-      33,
       73,
       35,
-      14,
-      3,
       17,
       13,
       0,
-      4
+      4,
+      33,
+      3
     ],
     "family": "City",
     "target": 8,

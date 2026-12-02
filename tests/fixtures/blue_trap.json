@@ -7,6 +7,8 @@
     "palette": { "R": "red", "Y": "yellow", "B": "blue" },
     "rows": [
       "BBBBBBBBBB",
+      "BBBBBBBBBB",
+      "YYYYYYYYYY",
       "YYYYYYYYYY",
       "RRRRRRRRRR"
     ]

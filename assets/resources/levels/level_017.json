@@ -175,7 +175,7 @@
       "y": 5,
       "len": 1,
       "dir": "down",
-      "color": "green"
+      "color": "purple"
     },
     {
       "x": 7,
@@ -210,14 +210,14 @@
       "y": 2,
       "len": 2,
       "dir": "left",
-      "color": "purple"
+      "color": "green"
     },
     {
       "x": 7,
       "y": 3,
       "len": 1,
       "dir": "right",
-      "color": "purple"
+      "color": "red"
     },
     {
       "x": 4,
@@ -231,7 +231,7 @@
       "y": 4,
       "len": 2,
       "dir": "up",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 3,
@@ -245,7 +245,7 @@
       "y": 6,
       "len": 1,
       "dir": "up-right",
-      "color": "red"
+      "color": "blue"
     },
     {
       "x": 2,
@@ -301,7 +301,7 @@
       "y": 7,
       "len": 2,
       "dir": "left",
-      "color": "green"
+      "color": "purple"
     },
     {
       "x": 0,
@@ -315,41 +315,42 @@
       "y": 0,
       "len": 2,
       "dir": "right",
-      "color": "red"
+      "color": "green"
     }
   ],
   "meta": {
-    "difficulty": 3.2,
-    "fSmart": 0.15,
-    "rEarly": 0.776,
+    "difficulty": 3.6,
+    "fSmart": 0.25,
+    "rEarly": 0.79,
     "pressure": 0,
     "solverSlotsMin": 2,
     "jamReachable": true,
     "solution": [
-      8,
       12,
-      2,
-      18,
-      11,
-      10,
-      20,
-      3,
-      4,
       6,
-      15,
-      14,
+      8,
       16,
-      1,
+      2,
+      3,
       17,
       19,
       5,
       13,
       9,
+      4,
+      18,
+      10,
       7,
-      0
+      11,
+      20,
+      0,
+      15,
+      1,
+      14
     ],
     "family": "Strata",
     "target": 3.3,
-    "seed": 448810
+    "seed": 448810,
+    "regions": 7
   }
 }

@@ -196,7 +196,7 @@
       "y": 8,
       "len": 1,
       "dir": "up-left",
-      "color": "red"
+      "color": "orange"
     },
     {
       "x": 4,
@@ -350,28 +350,28 @@
       "y": 8,
       "len": 1,
       "dir": "up",
-      "color": "blue"
+      "color": "red"
     },
     {
       "x": 2,
       "y": 8,
       "len": 2,
       "dir": "up-left",
-      "color": "red"
+      "color": "blue"
     },
     {
       "x": 0,
       "y": 6,
       "len": 1,
       "dir": "down-left",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 1,
       "y": 0,
       "len": 2,
       "dir": "left",
-      "color": "white"
+      "color": "red"
     },
     {
       "x": 5,
@@ -382,25 +382,27 @@
     }
   ],
   "meta": {
-    "difficulty": 4.6,
+    "difficulty": 4.7,
     "fSmart": 0.45,
-    "rEarly": 0.71,
+    "rEarly": 0.769,
     "pressure": 0,
     "solverSlotsMin": 3,
     "jamReachable": true,
     "solution": [
-      26,
+      2,
       7,
       9,
       11,
       13,
       1,
-      2,
       14,
+      24,
+      26,
       27,
       5,
       8,
       3,
+      12,
       15,
       4,
       6,
@@ -413,14 +415,13 @@
       22,
       18,
       23,
-      24,
-      12,
       25,
       28,
       10
     ],
     "family": "Rainbow",
     "target": 5,
-    "seed": 1210025
+    "seed": 1210025,
+    "regions": 6
   }
 }

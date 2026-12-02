@@ -3,11 +3,14 @@
 // standalone. Uses the tiny PNG codec in tools/png.mjs.
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { decodePng, encodePng } from './png.mjs';
 
-const OUT = '/Users/shashank/NewProject/assets/resources/sprites';
-const TOOLS_OUT = '/Users/shashank/NewProject/tools/out';
-const FONT = '/Users/shashank/NewProject/assets/resources/fonts/Baloo2-ExtraBold.ttf';
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const OUT = join(ROOT, 'assets', 'resources', 'sprites');
+const TOOLS_OUT = join(ROOT, 'tools', 'out');
+const FONT = join(ROOT, 'assets', 'resources', 'fonts', 'Baloo2-ExtraBold.ttf');
 mkdirSync(OUT, { recursive: true });
 mkdirSync(TOOLS_OUT, { recursive: true });
 

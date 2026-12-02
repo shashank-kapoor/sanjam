@@ -251,7 +251,7 @@
       "y": 10,
       "len": 1,
       "dir": "right",
-      "color": "yellow"
+      "color": "purple"
     },
     {
       "x": 5,
@@ -293,7 +293,7 @@
       "y": 1,
       "len": 1,
       "dir": "up-left",
-      "color": "yellow"
+      "color": "green"
     },
     {
       "x": 5,
@@ -307,7 +307,7 @@
       "y": 3,
       "len": 2,
       "dir": "left",
-      "color": "green"
+      "color": "yellow"
     },
     {
       "x": 8,
@@ -356,7 +356,7 @@
       "y": 7,
       "len": 1,
       "dir": "up-left",
-      "color": "white"
+      "color": "orange"
     },
     {
       "x": 9,
@@ -412,21 +412,21 @@
       "y": 13,
       "len": 1,
       "dir": "left",
-      "color": "blue"
+      "color": "pink"
     },
     {
       "x": 10,
       "y": 13,
       "len": 1,
       "dir": "right",
-      "color": "blue"
+      "color": "pink"
     },
     {
       "x": 3,
       "y": 6,
       "len": 1,
       "dir": "right",
-      "color": "blue"
+      "color": "pink"
     },
     {
       "x": 7,
@@ -447,7 +447,7 @@
       "y": 9,
       "len": 1,
       "dir": "up",
-      "color": "pink"
+      "color": "red"
     },
     {
       "x": 3,
@@ -461,14 +461,14 @@
       "y": 8,
       "len": 1,
       "dir": "right",
-      "color": "pink"
+      "color": "red"
     },
     {
       "x": 9,
       "y": 12,
       "len": 1,
       "dir": "up",
-      "color": "pink"
+      "color": "red"
     },
     {
       "x": 0,
@@ -489,14 +489,14 @@
       "y": 13,
       "len": 1,
       "dir": "right",
-      "color": "red"
+      "color": "purple"
     },
     {
       "x": 4,
       "y": 13,
       "len": 1,
       "dir": "up",
-      "color": "red"
+      "color": "purple"
     },
     {
       "x": 6,
@@ -740,20 +740,21 @@
   "meta": {
     "difficulty": 9.2,
     "fSmart": 1,
-    "rEarly": 0.886,
+    "rEarly": 0.924,
     "pressure": 0.5,
     "solverSlotsMin": 4,
     "jamReachable": true,
     "solution": [
-      0,
       5,
+      0,
       8,
+      11,
       13,
       27,
-      23,
+      31,
+      16,
       32,
       34,
-      24,
       35,
       38,
       41,
@@ -767,32 +768,32 @@
       50,
       51,
       53,
+      30,
       55,
       3,
       56,
       59,
       57,
       45,
-      25,
+      52,
+      61,
+      23,
+      24,
+      54,
+      63,
+      43,
       64,
       21,
       22,
       7,
       1,
-      11,
-      29,
-      14,
-      40,
-      52,
-      61,
-      54,
-      63,
-      43,
       9,
+      25,
+      26,
+      40,
       65,
       47,
       36,
-      6,
       66,
       33,
       58,
@@ -800,21 +801,20 @@
       17,
       67,
       68,
-      37,
-      10,
-      26,
-      62,
-      60,
-      31,
-      16,
-      2,
       12,
       4,
+      29,
+      6,
+      14,
+      37,
+      10,
       18,
       28,
-      69,
+      62,
+      2,
       15,
-      30
+      60,
+      69
     ],
     "family": "City",
     "target": 9.1,

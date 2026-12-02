@@ -231,7 +231,7 @@
       "y": 6,
       "len": 2,
       "dir": "down",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 6,
@@ -287,7 +287,7 @@
       "y": 6,
       "len": 3,
       "dir": "down",
-      "color": "purple"
+      "color": "green"
     },
     {
       "x": 3,
@@ -308,7 +308,7 @@
       "y": 4,
       "len": 1,
       "dir": "right",
-      "color": "purple"
+      "color": "orange"
     },
     {
       "x": 10,
@@ -329,7 +329,7 @@
       "y": 3,
       "len": 2,
       "dir": "right",
-      "color": "orange"
+      "color": "purple"
     },
     {
       "x": 8,
@@ -350,7 +350,7 @@
       "y": 7,
       "len": 3,
       "dir": "left",
-      "color": "white"
+      "color": "orange"
     },
     {
       "x": 4,
@@ -385,21 +385,21 @@
       "y": 9,
       "len": 2,
       "dir": "right",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 2,
       "y": 3,
       "len": 1,
       "dir": "down",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 2,
       "y": 2,
       "len": 1,
       "dir": "left",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 7,
@@ -469,28 +469,28 @@
       "y": 2,
       "len": 2,
       "dir": "right",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 2,
       "y": 11,
       "len": 1,
       "dir": "up-right",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 1,
       "y": 5,
       "len": 2,
       "dir": "left",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 3,
       "y": 1,
       "len": 1,
       "dir": "down",
-      "color": "green"
+      "color": "red"
     },
     {
       "x": 10,
@@ -532,7 +532,7 @@
       "y": 6,
       "len": 1,
       "dir": "left",
-      "color": "red"
+      "color": "white"
     },
     {
       "x": 1,
@@ -546,21 +546,21 @@
       "y": 8,
       "len": 1,
       "dir": "right",
-      "color": "red"
+      "color": "white"
     },
     {
       "x": 11,
       "y": 12,
       "len": 1,
       "dir": "up",
-      "color": "red"
+      "color": "white"
     },
     {
       "x": 11,
       "y": 8,
       "len": 1,
       "dir": "up-right",
-      "color": "red"
+      "color": "white"
     },
     {
       "x": 1,
@@ -588,7 +588,7 @@
       "y": 0,
       "len": 1,
       "dir": "down",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 0,
@@ -623,21 +623,21 @@
       "y": 3,
       "len": 1,
       "dir": "down-right",
-      "color": "white"
+      "color": "pink"
     },
     {
       "x": 8,
       "y": 12,
       "len": 1,
       "dir": "up",
-      "color": "white"
+      "color": "pink"
     },
     {
       "x": 0,
       "y": 0,
       "len": 1,
       "dir": "left",
-      "color": "white"
+      "color": "pink"
     },
     {
       "x": 5,
@@ -711,11 +711,11 @@
     }
   ],
   "meta": {
-    "difficulty": 8.7,
-    "fSmart": 0.75,
-    "rEarly": 0.838,
-    "pressure": 1,
-    "solverSlotsMin": 5,
+    "difficulty": 8.4,
+    "fSmart": 0.85,
+    "rEarly": 0.872,
+    "pressure": 0.5,
+    "solverSlotsMin": 4,
     "jamReachable": true,
     "solution": [
       3,
@@ -725,68 +725,68 @@
       20,
       25,
       28,
-      40,
-      44,
-      10,
-      33,
-      24,
       34,
-      43,
-      48,
-      13,
-      17,
+      36,
+      33,
+      10,
+      24,
+      40,
       46,
       27,
-      6,
       38,
-      36,
+      44,
+      13,
+      43,
       47,
       45,
+      48,
+      17,
+      6,
       49,
-      50,
-      51,
-      52,
-      54,
-      55,
-      56,
-      14,
       35,
       30,
-      60,
-      39,
-      62,
+      50,
+      56,
+      14,
+      51,
       57,
       58,
+      60,
+      62,
       63,
-      41,
       59,
       61,
-      66,
-      22,
-      15,
+      52,
+      41,
+      64,
+      65,
       53,
       26,
       23,
       31,
       18,
       8,
+      12,
       37,
       16,
       1,
-      64,
-      68,
-      21,
-      11,
-      12,
-      42,
-      0,
-      29,
+      54,
+      55,
+      39,
+      66,
+      22,
+      15,
       67,
       32,
       2,
+      68,
+      21,
+      42,
       7,
       4,
-      65
+      11,
+      0,
+      29
     ],
     "family": "Mosaic",
     "target": 8.2,

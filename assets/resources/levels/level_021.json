@@ -176,7 +176,7 @@
       "y": 4,
       "len": 1,
       "dir": "down",
-      "color": "blue"
+      "color": "white"
     },
     {
       "x": 0,
@@ -225,7 +225,7 @@
       "y": 6,
       "len": 1,
       "dir": "right",
-      "color": "yellow"
+      "color": "white"
     },
     {
       "x": 4,
@@ -239,7 +239,7 @@
       "y": 5,
       "len": 1,
       "dir": "down-right",
-      "color": "yellow"
+      "color": "red"
     },
     {
       "x": 4,
@@ -253,7 +253,7 @@
       "y": 0,
       "len": 3,
       "dir": "left",
-      "color": "red"
+      "color": "yellow"
     },
     {
       "x": 3,
@@ -271,33 +271,34 @@
     }
   ],
   "meta": {
-    "difficulty": 2,
+    "difficulty": 2.2,
     "fSmart": 0,
-    "rEarly": 0.412,
+    "rEarly": 0.547,
     "pressure": 0,
     "solverSlotsMin": 3,
     "jamReachable": true,
     "solution": [
+      12,
       14,
-      10,
       5,
       6,
       0,
       1,
       2,
-      11,
-      3,
       7,
       9,
-      12,
+      10,
       15,
       13,
+      11,
+      3,
       16,
       4,
       8
     ],
     "family": "Mountains",
     "target": 2.5,
-    "seed": 375757
+    "seed": 375757,
+    "regions": 4
   }
 }

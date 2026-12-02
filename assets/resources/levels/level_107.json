@@ -247,7 +247,7 @@
       "y": 2,
       "len": 1,
       "dir": "right",
-      "color": "red"
+      "color": "yellow"
     },
     {
       "x": 8,
@@ -366,14 +366,14 @@
       "y": 2,
       "len": 1,
       "dir": "down",
-      "color": "yellow"
+      "color": "red"
     },
     {
       "x": 9,
       "y": 5,
       "len": 3,
       "dir": "down",
-      "color": "yellow"
+      "color": "red"
     },
     {
       "x": 3,
@@ -387,14 +387,14 @@
       "y": 10,
       "len": 1,
       "dir": "right",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 11,
       "y": 2,
       "len": 1,
       "dir": "up-right",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 8,
@@ -429,7 +429,7 @@
       "y": 9,
       "len": 2,
       "dir": "left",
-      "color": "green"
+      "color": "orange"
     },
     {
       "x": 11,
@@ -443,14 +443,14 @@
       "y": 5,
       "len": 1,
       "dir": "left",
-      "color": "purple"
+      "color": "green"
     },
     {
       "x": 8,
       "y": 10,
       "len": 1,
       "dir": "right",
-      "color": "purple"
+      "color": "green"
     },
     {
       "x": 1,
@@ -471,7 +471,7 @@
       "y": 2,
       "len": 3,
       "dir": "down",
-      "color": "pink"
+      "color": "purple"
     },
     {
       "x": 2,
@@ -660,14 +660,14 @@
       "y": 4,
       "len": 1,
       "dir": "up-left",
-      "color": "red"
+      "color": "white"
     },
     {
       "x": 6,
       "y": 1,
       "len": 1,
       "dir": "down-left",
-      "color": "red"
+      "color": "white"
     },
     {
       "x": 8,
@@ -743,31 +743,29 @@
   "meta": {
     "difficulty": 9,
     "fSmart": 1,
-    "rEarly": 0.856,
+    "rEarly": 0.897,
     "pressure": 0.5,
     "solverSlotsMin": 4,
     "jamReachable": true,
     "solution": [
       31,
-      32,
+      33,
       14,
       15,
       16,
       19,
       21,
-      0,
       26,
       27,
-      33,
+      32,
       37,
       43,
       45,
-      25,
       35,
       47,
       49,
       29,
-      20,
+      25,
       50,
       52,
       46,
@@ -785,19 +783,21 @@
       6,
       60,
       61,
-      63,
       55,
-      64,
       1,
+      64,
       17,
       7,
       39,
-      65,
-      22,
-      18,
+      63,
       66,
       13,
       9,
+      0,
+      65,
+      22,
+      18,
+      20,
       67,
       3,
       48,
@@ -806,11 +806,11 @@
       10,
       4,
       40,
-      8,
-      68,
       44,
       36,
+      8,
       11,
+      68,
       69,
       30,
       23,

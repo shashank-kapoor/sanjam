@@ -180,7 +180,7 @@
       "y": 2,
       "len": 2,
       "dir": "right",
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 2,
@@ -194,14 +194,14 @@
       "y": 9,
       "len": 1,
       "dir": "down-right",
-      "color": "white"
+      "color": "purple"
     },
     {
       "x": 5,
       "y": 6,
       "len": 1,
       "dir": "down",
-      "color": "white"
+      "color": "purple"
     },
     {
       "x": 0,
@@ -222,14 +222,14 @@
       "y": 6,
       "len": 1,
       "dir": "down-left",
-      "color": "purple"
+      "color": "blue"
     },
     {
       "x": 7,
       "y": 1,
       "len": 2,
       "dir": "left",
-      "color": "purple"
+      "color": "blue"
     },
     {
       "x": 1,
@@ -257,7 +257,7 @@
       "y": 7,
       "len": 1,
       "dir": "up",
-      "color": "green"
+      "color": "blue"
     },
     {
       "x": 7,
@@ -285,7 +285,7 @@
       "y": 0,
       "len": 1,
       "dir": "left",
-      "color": "blue"
+      "color": "green"
     },
     {
       "x": 8,
@@ -373,13 +373,14 @@
     }
   ],
   "meta": {
-    "difficulty": 4.8,
+    "difficulty": 4.9,
     "fSmart": 0.5,
-    "rEarly": 0.697,
+    "rEarly": 0.773,
     "pressure": 0,
     "solverSlotsMin": 3,
     "jamReachable": true,
     "solution": [
+      8,
       10,
       3,
       7,
@@ -392,27 +393,27 @@
       20,
       21,
       22,
-      8,
       23,
-      24,
-      5,
       1,
+      24,
+      2,
+      5,
+      26,
+      15,
       28,
-      14,
       6,
       9,
+      14,
       17,
       25,
       4,
       11,
-      2,
-      26,
-      15,
       27,
       29
     ],
     "family": "Houses",
     "target": 5.3,
-    "seed": 771707
+    "seed": 771707,
+    "regions": 14
   }
 }

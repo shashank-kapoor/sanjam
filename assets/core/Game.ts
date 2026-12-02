@@ -288,14 +288,15 @@ export class Game {
     }
 
     /**
-     * 'swap' booster: trade the colours of two parked cars. Capacities move
-     * with the colour token, so every colour keeps its total capacity.
+     * 'swap' booster: trade the colours of two parked cars of equal length.
+     * Capacities move with the colour token, so each car keeps its size class.
      */
     swapColors(aId: number, bId: number): boolean {
         const a = this.cars[aId];
         const b = this.cars[bId];
         if (aId === bId || !a || !b || this.status !== 'playing') return false;
-        if (a.state !== 'parked' || b.state !== 'parked' || a.color === b.color) return false;
+        if (a.state !== 'parked' || b.state !== 'parked' ||
+            a.len !== b.len || a.color === b.color) return false;
         [a.color, b.color] = [b.color, a.color];
         [a.capacity, b.capacity] = [b.capacity, a.capacity];
         this.mutated = true;

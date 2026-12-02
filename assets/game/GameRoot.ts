@@ -467,6 +467,10 @@ export class GameRoot extends Component implements Screen {
             }
             const other = game.cars[carId];
             if (!other || other.state !== 'parked') return;
+            if (game.cars[a].len !== other.len) {
+                toast('Pick two cars of the same size', this.node);
+                return;
+            }
             if (game.cars[a].color === other.color) {
                 toast('Pick a different colour', this.node);
                 return;

@@ -241,7 +241,7 @@
       "y": 6,
       "len": 1,
       "dir": "left",
-      "color": "pink"
+      "color": "yellow"
     },
     {
       "x": 4,
@@ -332,7 +332,7 @@
       "y": 5,
       "len": 2,
       "dir": "left",
-      "color": "yellow"
+      "color": "pink"
     },
     {
       "x": 2,
@@ -409,7 +409,7 @@
       "y": 1,
       "len": 1,
       "dir": "left",
-      "color": "purple"
+      "color": "orange"
     },
     {
       "x": 10,
@@ -423,7 +423,7 @@
       "y": 9,
       "len": 2,
       "dir": "right",
-      "color": "orange"
+      "color": "purple"
     },
     {
       "x": 1,
@@ -668,28 +668,28 @@
       "y": 13,
       "len": 1,
       "dir": "up-left",
-      "color": "pink"
+      "color": "green"
     },
     {
       "x": 5,
       "y": 0,
       "len": 1,
       "dir": "down-left",
-      "color": "pink"
+      "color": "green"
     },
     {
       "x": 11,
       "y": 0,
       "len": 1,
       "dir": "down-right",
-      "color": "pink"
+      "color": "green"
     },
     {
       "x": 10,
       "y": 11,
       "len": 1,
       "dir": "right",
-      "color": "pink"
+      "color": "green"
     },
     {
       "x": 0,
@@ -752,14 +752,14 @@
       "y": 1,
       "len": 1,
       "dir": "right",
-      "color": "green"
+      "color": "blue"
     },
     {
       "x": 0,
       "y": 10,
       "len": 1,
       "dir": "up-left",
-      "color": "green"
+      "color": "blue"
     },
     {
       "x": 11,
@@ -793,26 +793,27 @@
   "meta": {
     "difficulty": 9.2,
     "fSmart": 1,
-    "rEarly": 0.911,
+    "rEarly": 0.914,
     "pressure": 0.5,
     "solverSlotsMin": 4,
     "jamReachable": true,
     "solution": [
-      26,
-      9,
       27,
-      25,
       33,
       7,
-      14,
+      25,
       35,
-      29,
       20,
+      29,
+      26,
+      9,
       36,
       39,
+      14,
       41,
       42,
       4,
+      16,
       44,
       45,
       46,
@@ -820,11 +821,9 @@
       48,
       51,
       37,
-      23,
       52,
       40,
       53,
-      16,
       55,
       56,
       28,
@@ -836,46 +835,47 @@
       60,
       49,
       17,
-      0,
+      13,
       61,
       62,
       63,
-      65,
-      66,
-      1,
-      13,
-      69,
-      47,
-      68,
-      75,
-      76,
-      64,
-      74,
-      31,
-      21,
-      24,
-      18,
-      72,
-      54,
-      6,
-      43,
-      19,
-      77,
-      15,
-      70,
-      2,
+      0,
       73,
       50,
       12,
-      22,
+      65,
+      74,
+      31,
+      23,
+      66,
+      1,
+      68,
+      24,
+      18,
+      21,
+      69,
+      47,
+      70,
+      2,
+      75,
+      64,
+      76,
+      77,
+      67,
+      3,
+      72,
+      54,
+      6,
       30,
       5,
       10,
-      67,
-      78,
-      3,
+      15,
+      22,
       71,
       38,
+      43,
+      78,
+      19,
       11
     ],
     "family": "Reef",

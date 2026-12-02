@@ -4,8 +4,10 @@ import { specRows } from './SandGrid';
 import { DIRS } from './types';
 import type { CarSpec, LevelSpec } from './types';
 
+export const MAX_UNIT_RATIO = 1.4;
+
 /**
- * Validity checks 1-5 of the Rules Spec (check 6 is the solver).
+ * Validity checks 1-7 of the Rules Spec (check 6 is the solver).
  * Returns a list of human-readable errors; [] means valid.
  */
 export function validateLevel(level: LevelSpec): string[] {
@@ -102,6 +104,7 @@ export function validateLevel(level: LevelSpec): string[] {
     });
 
     // Check 3: grains per color >= total length of that color's cars.
+    const units: number[] = [];
     carColors.forEach((color) => {
         const grains = picture.grainsLeftOfColor(color);
         let lenSum = 0;
@@ -109,7 +112,19 @@ export function validateLevel(level: LevelSpec): string[] {
         if (grains < lenSum) {
             errors.push(`color '${color}': ${grains} grains < ${lenSum} total car length`);
         }
+        if (lenSum > 0) units.push(Math.floor(grains / lenSum));
     });
+
+    // Check 7: all colours have comparable grains per car-length unit.
+    if (units.length > 1) {
+        const minUnit = Math.min(...units);
+        const maxUnit = Math.max(...units);
+        const ratio = minUnit > 0 ? maxUnit / minUnit : Infinity;
+        if (ratio > MAX_UNIT_RATIO) {
+            const shown = Number.isFinite(ratio) ? ratio.toFixed(3) : String(ratio);
+            errors.push(`capacity per cell varies too much across colours (ratio ${shown} > ${MAX_UNIT_RATIO})`);
+        }
+    }
 
     // Check 4: at least one car can exit on the first tap.
     level.cars.forEach((car, i) => board.park(i, car.x, car.y, car.len, car.dir));

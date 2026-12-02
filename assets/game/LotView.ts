@@ -2,6 +2,7 @@ import { Color, EventTouch, Graphics, Node, Sprite, Tween, UIOpacity, UITransfor
 import { DIR_VEC } from '../core/types';
 import type { Car, Game } from '../core/Game';
 import { carLocalPos, makeCarNode, setCarDir, type CarParts } from './CarView';
+import { firstVisualHit, projectedBodyHeight, visualCarRect } from './LotHitTest';
 import { Mover, Spring } from './motion';
 import { makeSprite } from './sprites';
 import { colorOf, makeNode } from './ui';
@@ -28,6 +29,8 @@ export class LotView {
     private readonly carLayer: Node;
     private readonly fxLayer: Node;
     private readonly carNodes = new Map<number, CarView>();
+    /** Half the on-screen height of each car's ground footprint (draw-order key). */
+    private readonly footHalf = new Map<number, number>();
     private readonly home = new Map<number, { pos: Vec3, scale: Vec3 }>();
     private readonly anims = new Map<number, Anim>();
     private readonly fx = new Set<Anim>();
@@ -62,6 +65,7 @@ export class LotView {
         this.carLayer.destroyAllChildren();
         this.fxLayer.destroyAllChildren();
         this.carNodes.clear();
+        this.footHalf.clear();
         this.home.clear();
         this.anims.clear();
         this.fx.clear();
@@ -70,8 +74,8 @@ export class LotView {
         const zoneW = this.node.getComponent(UITransform)!.contentSize.width;
         const zoneH = this.node.getComponent(UITransform)!.contentSize.height;
         // cell = available/cells where available = zone - kerb ring (16) -
-        // 12 px clearance each side. The extruded wall/shadow of bottom-row
-        // cars (~0.14 cell, capped <16 px) stays inside the 16 px kerb ring.
+        // 12 px clearance each side. Cab roofs of top-row cars rise up to
+        // ~0.25 cell above the grid, over the kerb ring.
         this.cell = Math.min((zoneW - 2 * 28) / w, (zoneH - 2 * 28) / h);
         this.gridW = w * this.cell;
         this.gridH = h * this.cell;
@@ -122,6 +126,7 @@ export class LotView {
         const p = carLocalPos(car, this.cell, this.gridW, this.gridH);
         parts.node.setPosition(p.x, p.y, 0);
         setCarDir(parts, car.dir);
+        this.footHalf.set(car.id, ((car.len - 1) * Math.abs(DIR_VEC[car.dir].dy) + 1) * this.cell / 2);
         this.sortDirty = true;
         this.carNodes.set(car.id, { parts });
         this.home.set(car.id, { pos: parts.node.position.clone(), scale: parts.node.scale.clone() });
@@ -149,15 +154,38 @@ export class LotView {
     }
 
     private handleTouch(e: EventTouch): void {
-        if (!this.inputEnabled || !this.game || !this.onTap) return;
+        const game = this.game;
+        const onTap = this.onTap;
+        if (!this.inputEnabled || !game || !onTap) return;
         const ut = this.gridNode.getComponent(UITransform)!;
         const wp = e.getUILocation();
         const local = ut.convertToNodeSpaceAR(new Vec3(wp.x, wp.y, 0));
+        const frontToBack = this.carLayer.children.slice().reverse();
+        const hit = firstVisualHit(frontToBack, { x: local.x, y: local.y }, (node) => {
+            const carId = Number(node.name.slice(3));
+            const car = game.cars[carId];
+            if (!car || car.state !== 'parked') return null;
+            const dir = DIR_VEC[car.dir];
+            const halfWidth = ((car.len - 1) * Math.abs(dir.dx) + 1) * this.cell / 2;
+            const halfHeight = this.footHalf.get(carId) ?? this.cell / 2;
+            const position = node.position;
+            return visualCarRect(
+                position.x,
+                position.y,
+                halfWidth,
+                halfHeight,
+                projectedBodyHeight(this.cell, car.len),
+            );
+        });
+        if (hit) {
+            onTap(Number(hit.name.slice(3)));
+            return;
+        }
         const gx = Math.floor((local.x + this.gridW / 2) / this.cell);
         const gy = Math.floor((local.y + this.gridH / 2) / this.cell);
-        if (gx < 0 || gy < 0 || gx >= this.game.board.w || gy >= this.game.board.h) return;
-        const carId = this.game.board.occupant(gx, gy);
-        if (carId >= 0) this.onTap(carId);
+        if (gx < 0 || gy < 0 || gx >= game.board.w || gy >= game.board.h) return;
+        const carId = game.board.occupant(gx, gy);
+        if (carId >= 0) onTap(carId);
     }
 
     /** Bump: accelerate to the blocker, squash on contact, spring home. */
@@ -440,9 +468,9 @@ export class LotView {
     }
 
     /**
-     * Cars lower on screen draw later so a car's extruded side wall slides
-     * behind the roof of the car below it. Cars that are bumping/exiting or
-     * otherwise animating draw above parked cars.
+     * Cars whose footprint sits lower on screen draw later: in the 3/4 view a
+     * car's body rises up-screen over the car parked behind it. Cars that
+     * are bumping/exiting or otherwise animating draw above parked cars.
      */
     private resort(): void {
         const kids = this.carLayer.children.slice();
@@ -452,7 +480,8 @@ export class LotView {
             const id = parseInt(k.name.slice(3), 10);
             if (!this.carNodes.has(id)) moving.add(id); // exit/lift: still drawn, no longer parked
         });
-        const bottom = (n: Node) => n.position.y - n.getComponent(UITransform)!.contentSize.height / 2;
+        const bottom = (n: Node) => n.position.y
+            - (this.footHalf.get(parseInt(n.name.slice(3), 10)) ?? n.getComponent(UITransform)!.contentSize.height / 2);
         kids.sort((a, b) => {
             const ma = moving.has(parseInt(a.name.slice(3), 10));
             const mb = moving.has(parseInt(b.name.slice(3), 10));

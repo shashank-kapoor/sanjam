@@ -245,21 +245,21 @@
       "y": 10,
       "len": 2,
       "dir": "down-left",
-      "color": "green"
+      "color": "orange"
     },
     {
       "x": 6,
       "y": 6,
       "len": 1,
       "dir": "up",
-      "color": "green"
+      "color": "yellow"
     },
     {
       "x": 8,
       "y": 9,
       "len": 1,
       "dir": "down",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 7,
@@ -273,28 +273,28 @@
       "y": 8,
       "len": 2,
       "dir": "left",
-      "color": "orange"
+      "color": "yellow"
     },
     {
       "x": 5,
       "y": 4,
       "len": 1,
       "dir": "left",
-      "color": "yellow"
+      "color": "red"
     },
     {
       "x": 11,
       "y": 1,
       "len": 1,
       "dir": "right",
-      "color": "yellow"
+      "color": "red"
     },
     {
       "x": 10,
       "y": 11,
       "len": 1,
       "dir": "right",
-      "color": "yellow"
+      "color": "red"
     },
     {
       "x": 1,
@@ -308,14 +308,14 @@
       "y": 1,
       "len": 1,
       "dir": "down",
-      "color": "pink"
+      "color": "red"
     },
     {
       "x": 2,
       "y": 3,
       "len": 2,
       "dir": "left",
-      "color": "red"
+      "color": "blue"
     },
     {
       "x": 7,
@@ -343,7 +343,7 @@
       "y": 1,
       "len": 1,
       "dir": "left",
-      "color": "blue"
+      "color": "pink"
     },
     {
       "x": 3,
@@ -357,7 +357,7 @@
       "y": 11,
       "len": 2,
       "dir": "up",
-      "color": "green"
+      "color": "pink"
     },
     {
       "x": 3,
@@ -406,7 +406,7 @@
       "y": 6,
       "len": 2,
       "dir": "down",
-      "color": "pink"
+      "color": "purple"
     },
     {
       "x": 7,
@@ -700,7 +700,7 @@
       "y": 6,
       "len": 1,
       "dir": "up-left",
-      "color": "red"
+      "color": "green"
     },
     {
       "x": 11,
@@ -739,25 +739,26 @@
     }
   ],
   "meta": {
-    "difficulty": 8.1,
-    "fSmart": 0.75,
-    "rEarly": 0.917,
+    "difficulty": 8.3,
+    "fSmart": 0.8,
+    "rEarly": 0.904,
     "pressure": 0.5,
     "solverSlotsMin": 4,
     "jamReachable": true,
     "solution": [
-      17,
+      7,
+      10,
       27,
       30,
-      10,
-      21,
+      17,
       31,
       11,
+      21,
       34,
-      7,
       39,
       41,
       43,
+      6,
       45,
       47,
       48,
@@ -766,16 +767,16 @@
       40,
       51,
       14,
-      6,
       53,
-      15,
       54,
       44,
       55,
       56,
       57,
       58,
+      8,
       35,
+      15,
       59,
       19,
       60,
@@ -784,37 +785,36 @@
       62,
       0,
       63,
-      18,
       26,
       13,
       28,
-      22,
-      5,
-      2,
-      1,
       64,
       65,
+      12,
       66,
       67,
       42,
-      12,
       61,
+      18,
+      22,
+      5,
       25,
       52,
       68,
       70,
       50,
+      2,
       33,
-      8,
-      16,
       69,
+      1,
       29,
+      16,
       71,
       38,
+      9,
       32,
       23,
       36,
-      9,
       24,
       3,
       20

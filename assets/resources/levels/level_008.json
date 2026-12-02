@@ -206,7 +206,7 @@
       "y": 3,
       "len": 1,
       "dir": "down-right",
-      "color": "blue"
+      "color": "orange"
     },
     {
       "x": 3,
@@ -259,9 +259,9 @@
     }
   ],
   "meta": {
-    "difficulty": 1.6,
+    "difficulty": 1.5,
     "fSmart": 0,
-    "rEarly": 0.114,
+    "rEarly": 0.064,
     "pressure": 0,
     "solverSlotsMin": 3,
     "jamReachable": true,

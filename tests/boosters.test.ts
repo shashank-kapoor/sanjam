@@ -11,6 +11,20 @@ function replayPlan(levelId: number, pre: number[] = []): { g: Game; planTaps: n
     }
     const plan = planShuffle(g, makeRng(12345));
     expect(plan).not.toBeNull();
+    const tokens = g.cars.filter(c => c.state === 'parked').map(c => ({
+        len: c.len,
+        color: c.color,
+        capacity: c.capacity,
+    }));
+    for (const assignment of plan!.assign) {
+        const car = g.cars[assignment.id];
+        const tokenIndex = tokens.findIndex(token =>
+            token.len === car.len &&
+            token.color === assignment.color &&
+            token.capacity === assignment.capacity);
+        expect(tokenIndex).toBeGreaterThanOrEqual(0);
+        tokens.splice(tokenIndex, 1);
+    }
     const target = g.clone();
     target.applyRecolor(plan!.assign);
     for (const id of plan!.taps) {
@@ -84,8 +98,13 @@ describe('booster rules', () => {
             return m;
         };
         const before = byColor(g);
-        const a = g.cars.find(c => c.state === 'parked');
-        const b = g.cars.find(c => c.state === 'parked' && c.color !== a!.color);
+        const parked = g.cars.filter(c => c.state === 'parked');
+        let a = parked[0], b = parked.find(c => c.len === a.len && c.color !== a.color);
+        for (const car of parked) {
+            const other = parked.find(c => c.len === car.len && c.color !== car.color);
+            if (other) { a = car; b = other; break; }
+        }
+        expect(b).toBeDefined();
         const aCol = a!.color; const aCap = a!.capacity;
         const bCol = b!.color; const bCap = b!.capacity;
         expect(g.swapColors(a!.id, b!.id)).toBe(true);
@@ -99,6 +118,10 @@ describe('booster rules', () => {
         expect(g.swapColors(a!.id, a!.id)).toBe(false); // same car
         const c = g.cars.find(x => x.state === 'parked' && x.color === a!.color);
         if (c) expect(g.swapColors(a!.id, c.id)).toBe(false); // same colour
+        const differentSize = parked.find(car =>
+            car.len !== a!.len && car.color !== a!.color);
+        expect(differentSize).toBeDefined();
+        expect(g.swapColors(a!.id, differentSize!.id)).toBe(false);
     });
 
     it('applyRecolor validates the token multiset', () => {
@@ -119,8 +142,9 @@ describe('booster rules', () => {
         const g = new Game(loadLevel(2));
         g.addRoadSpot();
         const parked = g.cars.filter(c => c.state === 'parked');
-        const a = parked[0];
-        const b = parked.find(c => c.color !== a.color)!;
+        const a = parked.find(car => parked.some(other =>
+            car.id !== other.id && car.len === other.len && car.color !== other.color))!;
+        const b = parked.find(car => car.len === a.len && car.color !== a.color)!;
         g.swapColors(a.id, b.id);
         const g2 = g.clone();
         expect(g2.cars[a.id].color).toBe(a.color);
@@ -143,6 +167,36 @@ describe('planShuffle', () => {
         const pre = level.meta!.solution!.slice(0, 3);
         const { g } = replayPlan(50, pre);
         expect(g.status).toBe('won');
+    });
+
+    it('uses a non-collector token when level 9 has no active candidate token', () => {
+        const game = new Game(loadLevel(9));
+        for (const id of [9, 4, 8, 12]) {
+            game.tap(id);
+            settle(game);
+        }
+        const parked = game.cars.filter(c => c.state === 'parked');
+        const candidates = parked.filter(c => game.probeTap(c.id).kind === 'exit');
+        const candidateLengths = new Set(candidates.map(c => c.len));
+        const active = game.picture.activeColors();
+        expect(candidates.length).toBeGreaterThan(0);
+        expect(game.spotsHeld).toBeLessThan(game.roadCapacity);
+        expect(parked.some(c => candidateLengths.has(c.len) && active.has(c.color))).toBe(false);
+
+        const plan = planShuffle(game, makeRng(1));
+        expect(plan).not.toBeNull();
+        const target = game.clone();
+        target.applyRecolor(plan!.assign);
+        let usesNonCollector = false;
+        for (const id of plan!.taps) {
+            if (!target.picture.activeColors().has(target.cars[id].color)) {
+                usesNonCollector = true;
+            }
+            target.tap(id);
+            settle(target);
+        }
+        expect(usesNonCollector).toBe(true);
+        expect(target.status).toBe('won');
     });
 
     it('is deterministic for a given seed', () => {
