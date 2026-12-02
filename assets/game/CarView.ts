@@ -11,9 +11,9 @@ export function dirAngle(dir: Dir): number {
     return Math.atan2(v.dy, v.dx) * 180 / Math.PI;
 }
 
-const SPRITE_CELL = 256; // generator px per grid cell
-/** Generator canvas px (square) per model — matches tools/gen-cars.mjs CANVAS. */
-const SPRITE_CANVAS = [0, 500, 660, 820];
+const SPRITE_CELL = 160; // sprite px per grid cell (tools/gen-cars.mjs CAR_CELL * RENDER_SCALE)
+/** Sprite canvas px (square) per model — tools/gen-cars.mjs CANVAS * RENDER_SCALE. */
+const SPRITE_CANVAS = [0, 360, 500, 660];
 
 const DIR_HEADING: Record<Dir, string> = {
     right: 'r', up: 'u', down: 'd', left: 'l',
@@ -36,7 +36,7 @@ export interface CarParts {
 
 /**
  * Sprite-layered toy car: each heading is a separate pre-rendered sprite set
- * (2.5D extrusion always faces screen-down), so sprites are never rotated.
+ * (3/4 oblique view: height rises up-screen), so sprites are never rotated.
  * `rot` still carries dirAngle so directional squash/nudge animations keep
  * working; `unrot` cancels it for display. `cell` = design px per grid cell.
  */

@@ -3,10 +3,11 @@
 // tint mask), detail (windows/lights/arrow). Plus planter, asphalt, wood_frame,
 // backdrop_park. Also writes /tmp/pj/sprites/sheet.png.
 import { Resvg } from '@resvg/resvg-js';
-import { carSprites, HEADINGS, CANVAS, carBody, carDetail, carShadow, carUnder } from './gen-cars.mjs';
+import { carSprites, HEADINGS, CANVAS, RENDER_SCALE, carBody, carDetail, carShadow, carUnder } from './gen-cars.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const OUT = '/Users/shashank/NewProject/assets/resources/sprites';
+const OUT = fileURLToPath(new URL('../assets/resources/sprites', import.meta.url));
 const SHEET_DIR = '/tmp/pj/sprites';
 mkdirSync(OUT, { recursive: true });
 mkdirSync(SHEET_DIR, { recursive: true });
@@ -14,8 +15,9 @@ mkdirSync(SHEET_DIR, { recursive: true });
 // 8 palette colours (mirrors core/config.ts)
 const PALETTE = ['#D3222A', '#FF7A00', '#FFD21F', '#2E9E3F', '#2D8BE8', '#7B2FB5', '#F79AC0', '#F4ECDD'];
 
-function render(svg, path) {
-    const png = new Resvg(svg, { background: 'rgba(0,0,0,0)', fitTo: { mode: 'original' } }).render();
+function render(svg, path, zoom = 1) {
+    const fitTo = zoom === 1 ? { mode: 'original' } : { mode: 'zoom', value: zoom };
+    const png = new Resvg(svg, { background: 'rgba(0,0,0,0)', fitTo }).render();
     writeFileSync(path, png.asPng());
     console.log('wrote', path.split('/').pop());
 }
@@ -110,7 +112,7 @@ const backdropSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height=
 /* ---------------------------------- render ----------------------------------- */
 
 for (const [name, svg] of carSprites()) {
-    render(svg, `${OUT}/${name}.png`);
+    render(svg, `${OUT}/${name}.png`, RENDER_SCALE);
 }
 render(planterSvg, `${OUT}/planter.png`);
 render(asphaltSvg, `${OUT}/asphalt.png`);

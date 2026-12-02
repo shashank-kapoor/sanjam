@@ -1,11 +1,16 @@
-// 2.5D moulded toy cars — one sprite set per heading.
-// Car space: forward = +x, lateral = +y (SVG y-down). Canvas y-down so the
-// extruded side wall falls toward screen bottom for every heading.
-// Layers per model+heading: shadow, under (wheels), body (greyscale -> tinted),
-// detail (glass/lights/sheen/arrow — untinted).
+// Side-on toy cars in a 3/4 oblique view — one sprite set per heading.
+// Each car is a tiny 3D model (rounded lower body, chamfered glasshouse,
+// cylinder wheels) projected obliquely: the ground footprint stays exactly on
+// the grid cells and height rises up-screen, so cars heading left/right show
+// their full side profile, cars heading down show the grille/headlights and
+// cars heading up show the tail. Car space: forward = +x, lateral = +y,
+// up = +z; world = SVG canvas (u right, v down) + z.
+// Layers per model+heading: shadow, under (far wheels), body (greyscale ->
+// tinted), detail (glass, lights, near wheels, roof arrow — untinted).
 
-export const CAR_CELL = 256;          // generator px per grid cell
-export const CANVAS = { 1: 500, 2: 660, 3: 820 };
+export const CAR_CELL = 256;          // authoring units per grid cell
+export const RENDER_SCALE = 0.625;    // PNG px per authoring unit (160 px/cell)
+export const CANVAS = { 1: 576, 2: 800, 3: 1056 };
 export const HEADINGS = ['r', 'u', 'd', 'ur', 'dr', 'ul', 'dl', 'l'];
 
 /** SVG rotation (deg) that points car-space +x along the heading. */
@@ -15,312 +20,348 @@ export const DIR_HEADING = {
     'up-right': 'ur', 'down-right': 'dr', 'up-left': 'ul', 'down-left': 'dl',
 };
 
-const BODY_W = 196;            // ~76% of a cell
-const BODY_W_D = 128;          // 0.50 cell — diagonals may kiss notch-cell
-                             // neighbours; draw order resolves the small overlaps
-const WALL = 34;               // ~13% extrusion down-screen
-const SHORTEN_D = 12;          // extra per-end length inset on diagonals
-const OL = '#3C3C3C';          // greyscale outline (tints to darkened body hue)
-const OLW = 6.5;
+const K = 0.80;                        // screen px up per unit of height
+const VIEW = norm([0, K, 1]);          // toward the camera (south + up)
+const LIGHT = norm([-0.45, -0.35, 0.82]);
+const BODY_W = 196;                    // ~76% of a cell
+const BODY_W_D = 136;                  // diagonals are slimmer (notch-cell neighbours)
+const SHORTEN_D = 12;
+const OL = '#3A3A3A';
+const OLW = 6;
 
+/**
+ * Model proportions as fractions of the body length (x, tail = -0.5) and
+ * absolute heights. cab: glasshouse footprint [rear, front] at the beltline
+ * and at the roof. wheel: radius, axle positions.
+ */
 const M = {
-    // bl = footprint length (cells*256 - 2*~7% inset)
-    // noseFrac = hood length, noseW = nose width vs body, tailR/bodyR = corner radii
-    1: { bl: 1 * CAR_CELL - 36, noseFrac: 0.17, noseW: 0.90, bodyR: 0.42, tailR: 0.70 },
-    2: { bl: 2 * CAR_CELL - 36, noseFrac: 0.13, noseW: 0.88, bodyR: 0.36, tailR: 0.55 },
-    3: { bl: 3 * CAR_CELL - 36, noseFrac: 0.10, noseW: 0.92, bodyR: 0.36, tailR: 0.55 },
+    1: { // bubbly compact
+        bl: CAR_CELL - 30, z0: 14, z1: 74, z2: 146, rc: 0.30,
+        cabB: [-0.38, 0.21], cabT: [-0.26, 0.05], cabWb: 0.90, cabWt: 0.62,
+        R: 30, ax: [-0.29, 0.29], pillars: [],
+    },
+    2: { // sedan
+        bl: 2 * CAR_CELL - 34, z0: 14, z1: 78, z2: 148, rc: 0.24,
+        cabB: [-0.26, 0.18], cabT: [-0.16, 0.03], cabWb: 0.90, cabWt: 0.64,
+        R: 34, ax: [-0.31, 0.31], pillars: [-0.06],
+    },
+    3: { // van / minibus
+        bl: 3 * CAR_CELL - 36, z0: 16, z1: 84, z2: 182, rc: 0.20,
+        cabB: [-0.49, 0.27], cabT: [-0.48, 0.17], cabWb: 0.94, cabWt: 0.76,
+        R: 38, ax: [-0.33, 0.34], pillars: [-0.25, -0.01],
+    },
 };
 
-// glass/roof layout in car-space x-ranges for a body of length bl
-// (x0=tail, +x=nose; wsy/rry = glass half-width as a fraction of hh)
-function glassOf(m, bl) {
-    const hw = bl / 2, xE = hw - bl * M[m].noseFrac;
-    if (m === 1) {
-        // small car: windshield only, straddling the hood step; the roof
-        // behind it is all arrow
-        const d = Math.min(0.14 * bl, 34);
-        const ws = [xE - 0.55 * d, xE + 0.45 * d];
-        return { ws, rr: null, roof: [-hw + Math.max(12, 0.05 * bl), ws[0] - 5], wsy: 0.64, rry: 0 };
-    }
-    const dws = Math.min(0.10 * bl, 50), drr = Math.min(0.10 * bl, 44);
-    const ws = [xE - 9 - dws, xE - 9];
-    const t = Math.max(14, 0.05 * bl);
-    const rr = [-hw + t, -hw + t + drr];
-    return { ws, rr, roof: [rr[1] + 6, ws[0] - 6], wsy: 0.64, rry: 0.56 };
-}
+/* ---------------------------------- math ---------------------------------- */
 
-/* ------------------------------ polygon helpers ----------------------------- */
+function norm(v) { const l = Math.hypot(...v); return v.map(c => c / l); }
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const lerp = (a, b, t) => a.map((c, i) => c + (b[i] - c) * t);
+const mean = (pts) => pts.reduce((s, p) => s.map((c, i) => c + p[i] / pts.length), pts[0].map(() => 0));
+const toPath = (pts) => `M ${pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ')} Z`;
+const grey = (t) => { const g = Math.round(255 * Math.max(0, Math.min(1, t))); return `rgb(${g},${g},${g})`; };
 
-function rot(p, rad) {
+function rot2(p, rad) {
     const c = Math.cos(rad), s = Math.sin(rad);
     return [p[0] * c - p[1] * s, p[0] * s + p[1] * c];
 }
-const tr = (p, dx, dy) => [p[0] + dx, p[1] + dy];
-const toPath = (pts) => `M ${pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ')} Z`;
 
-/** Replace each sharp vertex with a quadratic-rounded corner (radius r per vertex). */
-function roundify(V, seg = 9) {
-    const pts = [];
-    const n = V.length;
-    for (let i = 0; i < n; i++) {
-        const { p, r } = V[i];
-        if (!r) { pts.push(p); continue; }
-        const prev = V[(i - 1 + n) % n].p, next = V[(i + 1) % n].p;
-        const d1 = Math.hypot(prev[0] - p[0], prev[1] - p[1]);
-        const d2 = Math.hypot(next[0] - p[0], next[1] - p[1]);
-        const rr = Math.min(r, d1 * 0.49, d2 * 0.49);
-        const u1 = [(prev[0] - p[0]) / d1, (prev[1] - p[1]) / d1];
-        const u2 = [(next[0] - p[0]) / d2, (next[1] - p[1]) / d2];
-        const a = [p[0] + u1[0] * rr, p[1] + u1[1] * rr];
-        const b = [p[0] + u2[0] * rr, p[1] + u2[1] * rr];
-        pts.push(a);
-        for (let s = 1; s < seg; s++) {
-            const t = s / seg, q = (1 - t) * (1 - t), w = 2 * (1 - t) * t;
-            pts.push([q * a[0] + w * p[0] + t * t * b[0], q * a[1] + w * p[1] + t * t * b[1]]);
-        }
-        pts.push(b);
-    }
-    return pts;
+function bbox(pts) {
+    return pts.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])],
+        [1e9, 1e9, -1e9, -1e9]);
 }
 
-/**
- * Top-view silhouette in car space, symmetric about the long axis:
- * rounded-rectangle body, gently rounded tail, a narrower well-rounded nose.
- */
-function silhouette(m, hh, shorten = 0) {
-    const { bl: bl0, noseFrac, noseW, bodyR, tailR } = M[m];
-    const bl = bl0 - 2 * shorten;
-    const hw = bl / 2;
-    const nL = bl * noseFrac;
-    const nh = hh * noseW;
-    const xE = hw - nL;                       // body's right edge (before the nose)
-    const rb = hh * bodyR;                    // ~18% of body width
-    const rt = Math.min(hh * tailR, bl * 0.12);
-    const rn = Math.min(nh * 0.92, nL * 1.4); // nose well-rounded
-    const f = Math.min(12, nL * 0.4);         // hood step fillet
-    return roundify([
-        { p: [-hw, -hh], r: rt },              // rear-top (tail corner)
-        { p: [xE, -hh], r: rb },               // body front-top
-        { p: [xE, -nh], r: f },                // hood step, top
-        { p: [hw, -nh], r: rn },               // nose top-right
-        { p: [hw, nh], r: rn },                // nose bottom-right
-        { p: [xE, nh], r: f },                 // hood step, bottom
-        { p: [xE, hh], r: rb },                // body front-bottom
-        { p: [-hw, hh], r: rt },               // rear-bottom (tail corner)
-    ]);
+function hull(points) {
+    const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (const q of p.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
 }
 
-/** Max boundary y at x (bottom hull of a convex-ish polygon). */
-function hullY(pts, x) {
-    let best = -1e9;
-    for (let i = 0; i < pts.length; i++) {
-        const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
-        if ((x1 <= x && x2 >= x) || (x2 <= x && x1 >= x)) {
-            const t = x2 === x1 ? 0 : (x - x1) / (x2 - x1);
-            best = Math.max(best, y1 + t * (y2 - y1));
+/** Rounded rectangle outline (car space, CCW from rear-left), seg pts per corner. */
+function roundRect(x0, x1, hw, r, seg = 6) {
+    const out = [];
+    const corners = [[x1 - r, -hw + r, -90], [x1 - r, hw - r, 0], [x0 + r, hw - r, 90], [x0 + r, -hw + r, 180]];
+    for (const [cx, cy, a0] of corners) {
+        for (let i = 0; i <= seg; i++) {
+            const a = (a0 + 90 * i / seg) * Math.PI / 180;
+            out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
         }
     }
-    return best;
+    return out;
 }
-const bbox = (pts) => pts.reduce((b, p) => [
-    Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1]),
-], [1e9, 1e9, -1e9, -1e9]);
 
-function roundRectPts(x0, y0, w, h, r) {
-    const p = [];
-    const c = Math.min(r, w / 2, h / 2);
-    const cx = x0 + w / 2, cy = y0 + h / 2, hw = w / 2, hh = h / 2;
-    const V = [
-        { p: [cx + hw, cy - hh], r: c }, { p: [cx + hw, cy + hh], r: c },
-        { p: [cx - hw, cy + hh], r: c }, { p: [cx - hw, cy - hh], r: c },
-    ];
-    return roundify(V, 5);
+/** Chamfered rectangle (8 vertices; face order: side-, chamfer, front, chamfer, side+, chamfer, rear, chamfer). */
+function chamferRect(x0, x1, hw, c) {
+    return [[x0 + c, -hw], [x1 - c, -hw], [x1, -hw + c], [x1, hw - c], [x1 - c, hw], [x0 + c, hw], [x0, hw - c], [x0, -hw + c]];
 }
-const rotAll = (pts, a, cx, cy) => pts.map(p => tr(rot(p, a), cx, cy));
-const isDiag = (h) => h.length === 2;
 
-/* ------------------------------- layer builders ----------------------------- */
+/* -------------------------------- projection ------------------------------- */
 
-/** All geometry for one model+heading in canvas coords (canvas CxC, centroid centred). */
-function frame(m, h) {
+function frameOf(m, h) {
     const C = CANVAS[m];
+    const diag = h.length === 2;
     const a = ANG[h] * Math.PI / 180;
-    const hh = (isDiag(h) ? BODY_W_D : BODY_W) / 2;
-    const shorten = isDiag(h) ? SHORTEN_D : 0;
-    const P0 = silhouette(m, hh, shorten);
-    // Anchor = the silhouette's BBOX centre (= centre of the occupied cells,
-    // since insets are symmetric). A vertex-mean centroid is skewed toward
-    // the vertex-dense nose and would shove the body off its cells.
-    const bb = bbox(P0);
-    const cen = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2];
-    const cx = C / 2 - rot(cen, a)[0], cy = C / 2 - rot(cen, a)[1];
-    const P = rotAll(P0, a, cx, cy);           // top face
-    const Pw = P.map(p => tr(p, 0, WALL));     // wall silhouette (extruded down)
-    return { C, a, cx, cy, P, Pw, hh, bl: M[m].bl - 2 * shorten };
+    const hw = (diag ? BODY_W_D : BODY_W) / 2;
+    const bl = M[m].bl - 2 * (diag ? SHORTEN_D : 0);
+    const w2s = (p) => { // car-space 3D -> world (u, v, z)
+        const [u, v] = rot2([p[0], p[1]], a);
+        return [u + C / 2, v + C / 2, p[2]];
+    };
+    const proj = (p) => { const w = w2s(p); return [w[0], w[1] - K * w[2]]; };
+    const nrm = (n) => { const [u, v] = rot2([n[0], n[1]], a); return [u, v, n[2]]; };
+    return { C, a, hw, bl, diag, w2s, proj, nrm, md: M[m] };
 }
+
+/** Outward normal (car space) of a planar polygon belonging to a solid centred at c. */
+function faceNormal(pts, c) {
+    let n = [0, 0, 0];
+    for (let i = 0; i < pts.length; i++) {
+        const p = pts[i], q = pts[(i + 1) % pts.length];
+        n = [n[0] + (p[1] - q[1]) * (p[2] + q[2]), n[1] + (p[2] - q[2]) * (p[0] + q[0]), n[2] + (p[0] - q[0]) * (p[1] + q[1])];
+    }
+    n = norm(n);
+    if (dot(n, sub(mean(pts), c)) < 0) n = n.map(x => -x);
+    return n;
+}
+
+/** Loft between two equal-length outlines; returns visible faces (+ index). */
+function loft(F, bot, z0, top, z1) {
+    const B = bot.map(p => [p[0], p[1], z0]), T = top.map(p => [p[0], p[1], z1]);
+    const c = mean(B.concat(T));
+    const faces = [];
+    for (let i = 0; i < B.length; i++) {
+        const j = (i + 1) % B.length;
+        const pts = [B[i], B[j], T[j], T[i]];
+        const n = faceNormal(pts, c);
+        const nw = F.nrm(n);
+        const vis = dot(nw, VIEW);
+        if (vis > 1e-3) faces.push({ i, pts, n, nw, vis });
+    }
+    const topN = F.nrm([0, 0, 1]);
+    return { faces, top: { pts: T, nw: topN }, all: B.concat(T) };
+}
+
+const shade = (nw, base = 0.62, k = 0.42) => base + k * Math.max(0, dot(nw, LIGHT));
+
+/* --------------------------------- model ---------------------------------- */
+
+function model(m, h) {
+    const F = frameOf(m, h);
+    const { hw, bl, md } = F;
+    const x0 = -bl / 2, x1 = bl / 2;
+    const r = Math.min(md.rc * 2 * hw, bl * 0.3);
+    const lowerBot = roundRect(x0, x1, hw, r);
+    const lowerTop = roundRect(x0 + 5, x1 - 5, hw - 5, Math.max(4, r - 5));
+    const lower = loft(F, lowerBot, md.z0, lowerTop, md.z1);
+    const cb = md.cabB.map(f => f * bl), ct = md.cabT.map(f => f * bl);
+    const cwb = (hw - 5) * md.cabWb, cwt = (hw - 5) * md.cabWt;
+    const cab = loft(F, chamferRect(cb[0], cb[1], cwb, cwb * 0.32), md.z1, chamferRect(ct[0], ct[1], cwt, cwt * 0.32), md.z2);
+    const wheels = [];
+    for (const ax of md.ax) for (const s of [-1, 1]) {
+        const x = ax * bl, y = s * (hw - 14);
+        const sideN = F.nrm([0, s, 0]);
+        wheels.push({ x, y, s, near: dot(sideN, VIEW) > 0.3 });
+    }
+    return { F, lower, cab, wheels, x0, x1, r, cb, ct, cwb, cwt };
+}
+
+/** Projected wheel: hull of inner+outer discs, and the outer disc itself. */
+function wheelShapes(F, w, R, tw) {
+    const disc = (y, rr) => {
+        const pts = [];
+        for (let i = 0; i < 28; i++) {
+            const t = i / 28 * Math.PI * 2;
+            pts.push(F.proj([w.x + rr * Math.cos(t), y, R + rr * Math.sin(t)]));
+        }
+        return pts;
+    };
+    const outer = w.y + w.s * tw / 2, inner = w.y - w.s * tw / 2;
+    return { tyre: hull(disc(outer, R).concat(disc(inner, R))), face: disc(outer, R), hub: disc(outer + w.s, R * 0.5), arch: disc(w.y + w.s * (tw / 2 - 2), R + 6) };
+}
+
+/* ------------------------------- layer svgs -------------------------------- */
 
 function svgOpen(C) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${C}" height="${C}" viewBox="0 0 ${C} ${C}">`;
 }
 
 export function carShadow(m, h) {
-    const { C, Pw } = frame(m, h);
-    return `${svgOpen(C)}
-    <defs><filter id="b_${m}${h}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="11"/></filter></defs>
-    <path d="${toPath(Pw.map(p => tr(p, 6, 8)))}" fill="#1E1608" opacity="0.34" filter="url(#b_${m}${h})"/>
+    const { F, x0, x1, r } = model(m, h);
+    const fp = roundRect(x0 - 4, x1 + 4, F.hw + 4, r).map(p => F.proj([p[0], p[1], 0])).map(p => [p[0] + 5, p[1] + 9]);
+    return `${svgOpen(F.C)}
+    <defs><filter id="b_${m}${h}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <path d="${toPath(fp)}" fill="#1E1608" opacity="0.38" filter="url(#b_${m}${h})"/>
     </svg>`;
 }
 
 export function carUnder(m, h) {
-    const { C, a, cx, cy, Pw, hh, bl } = frame(m, h);
-    const axF = 0.30 * bl, axR = -0.33 * bl;
-    // wheel positions in car space -> screen, extruded with the wall
-    const wheels = [[axF, hh * 0.92], [axF, -hh * 0.92], [axR, hh * 0.92], [axR, -hh * 0.92]]
-        .map(p => rot(p, a)).map(p => tr(p, cx, cy + WALL));
-    wheels.sort((p, q) => q[1] - p[1]);
-    const [b0, , b2] = bbox(Pw);
-    const ww = Math.max(34, hh * 0.30 * 2), wh = Math.max(22, hh * 0.16 * 2);
+    const { F, wheels } = model(m, h);
+    const R = F.md.R, tw = 30;
     let out = '';
-    for (const [wx] of wheels.slice(0, 2)) {
-        const x = Math.max(b0 + ww * 0.7, Math.min(b2 - ww * 0.7, wx));
-        const y = hullY(Pw, x) - wh * 0.3;
-        out += `<rect x="${x - ww / 2}" y="${y - wh / 2}" width="${ww}" height="${wh}" rx="${wh * 0.45}" fill="#232326"/>`;
+    for (const w of wheels) {
+        if (w.near) continue;
+        const ws = wheelShapes(F, w, R, tw);
+        out += `<path d="${toPath(ws.tyre)}" fill="#202024"/>`;
     }
-    return `${svgOpen(C)}${out}</svg>`;
+    return `${svgOpen(F.C)}${out}</svg>`;
 }
 
 export function carBody(m, h) {
-    const { C, P, Pw } = frame(m, h);
-    const [x0, y0, x1, y1] = bbox(P);
-    const id = (n) => `${n}_${m}${h}`;
-    return `${svgOpen(C)}
-    <defs>
-      <linearGradient id="${id('top')}" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.62" stop-color="#EFEFEF"/><stop offset="1" stop-color="#D4D4D4"/>
-      </linearGradient>
-      <linearGradient id="${id('wall')}" x1="0" y1="${y1}" x2="0" y2="${y1 + WALL}" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#9A9A9A"/><stop offset="1" stop-color="#6E6E6E"/>
-      </linearGradient>
-    </defs>
-    <path d="${toPath(Pw)}" fill="url(#${id('wall')})" stroke="${OL}" stroke-width="${OLW}" stroke-linejoin="round"/>
-    <path d="${toPath(P)}" fill="url(#${id('top')})" stroke="${OL}" stroke-width="${OLW}" stroke-linejoin="round"/>
-    </svg>`;
+    const { F, lower, cab } = model(m, h);
+    let out = '';
+    const solid = (s, topShade) => {
+        const sil = hull(s.all.map(F.proj));
+        out += `<path d="${toPath(sil)}" fill="${OL}" stroke="${OL}" stroke-width="${OLW * 2}" stroke-linejoin="round"/>`;
+        for (const f of s.faces) {
+            const c = grey(shade(f.nw, 0.68, 0.30));
+            out += `<path d="${toPath(f.pts.map(F.proj))}" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`;
+        }
+        out += `<path d="${toPath(s.top.pts.map(F.proj))}" fill="${grey(topShade)}" stroke="#8C8C8C" stroke-width="2.5" stroke-linejoin="round"/>`;
+    };
+    solid(lower, 0.97);
+    solid(cab, 1.0);
+    return `${svgOpen(F.C)}${out}</svg>`;
 }
 
 export function carDetail(m, h) {
-    const { C, a, cx, cy, P, Pw, hh, bl } = frame(m, h);
-    const g = glassOf(m, bl);
-    const put = (pts) => toPath(rotAll(pts, a, cx, cy));
+    const mm = model(m, h);
+    const { F, lower, cab, wheels, x0, x1, r, cb, ct } = mm;
+    const md = F.md;
     const id = (n) => `${n}_${m}${h}`;
-    const winG = `url(#${id('win')})`;
+    const P = (pts) => toPath(pts.map(F.proj));
     let out = `<defs>
-      <linearGradient id="${id('win')}" x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0" stop-color="#24374A"/><stop offset="1" stop-color="#455F74"/>
+      <linearGradient id="${id('glass')}" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#9FD3EE"/><stop offset="0.45" stop-color="#4C7FA3"/><stop offset="1" stop-color="#2A4A66"/>
       </linearGradient>
-      <linearGradient id="${id('rim')}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55"/>
-      </linearGradient>
-      <clipPath id="${id('sil')}"><path d="${toPath(P)}"/></clipPath>
-      <filter id="${id('sb')}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+      <filter id="${id('sb')}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
     </defs>`;
 
-    const wsy = g.wsy * hh;
-    // windshield (+ rear glass on len 2/3) — rounded rects in car space
-    out += `<path d="${put(roundRectPts(g.ws[0], -wsy, g.ws[1] - g.ws[0], wsy * 2, wsy * 0.22))}" fill="${winG}"/>`;
-    if (g.rr) {
-        const rry = g.rry * hh;
-        out += `<path d="${put(roundRectPts(g.rr[0], -rry, g.rr[1] - g.rr[0], rry * 2, rry * 0.22))}" fill="${winG}"/>`;
+    // --- lower body: rubber skirt band, lights, grille, door lines -------------
+    const zs = md.z0 + 13;
+    for (const f of lower.faces) {
+        const [a, b, c, d] = f.pts;
+        const band = [a, b, lerp(b, c, (zs - md.z0) / (md.z1 - md.z0)), lerp(a, d, (zs - md.z0) / (md.z1 - md.z0))];
+        out += `<path d="${P(band)}" fill="#3B3B42" stroke="#3B3B42" stroke-width="1"/>`;
     }
-    // glass streak on the windshield
-    out += `<path d="${put(roundRectPts(g.ws[0] + 7, -wsy + 7, 10, wsy * 2 - 14, 5))}" fill="#FFFFFF" opacity="0.28"/>`;
-
-    // headlights on the nose front + tail lights on the rear edge (car space)
+    const hwL = F.hw, flat = hwL - r;
+    // point on the front (s=+1) / rear (s=-1) face at lateral y, height z
+    const endPt = (s, y, z) => {
+        const t = (z - md.z0) / (md.z1 - md.z0);
+        return [s * (F.bl / 2 - 5 * t), y, z];
+    };
+    const endVis = (s) => dot(F.nrm([s, 0, 0]), VIEW);
+    const quadOnEnd = (s, y0, y1, za, zb) => [endPt(s, y0, za), endPt(s, y1, za), endPt(s, y1, zb), endPt(s, y0, zb)];
+    if (endVis(1) > 0.02) {
+        const ly = Math.max(14, flat * 0.95), lw = Math.min(30, flat * 0.55);
+        out += `<path d="${P(quadOnEnd(1, -flat * 0.45, flat * 0.45, zs + 8, md.z1 - 16))}" fill="#2E2E34" stroke="#55555C" stroke-width="2.5"/>`;
+        for (const s of [-1, 1]) {
+            out += `<path d="${P(quadOnEnd(1, s * ly, s * (ly - lw), md.z1 - 30, md.z1 - 12))}" fill="#FFF6D2" stroke="#3A3A3A" stroke-width="3" stroke-linejoin="round"/>`;
+        }
+    }
+    if (endVis(-1) > 0.02) {
+        const ly = Math.max(14, flat * 0.95), lw = Math.min(28, flat * 0.5);
+        for (const s of [-1, 1]) {
+            out += `<path d="${P(quadOnEnd(-1, s * ly, s * (ly - lw), md.z1 - 30, md.z1 - 12))}" fill="#E0392E" stroke="#3A3A3A" stroke-width="3" stroke-linejoin="round"/>`;
+        }
+        out += `<path d="${P(quadOnEnd(-1, -flat * 0.28, flat * 0.28, zs + 6, zs + 24))}" fill="#F4F1E6" stroke="#55555C" stroke-width="2"/>`;
+    }
+    // side lights + door seams on visible flanks
     for (const s of [-1, 1]) {
-        out += `<path d="${put(roundRectPts(bl / 2 - 20, s * 0.55 * hh - 8, 18, 16, 7))}" fill="#FFF3CF" stroke="#3C3C3C" stroke-width="4"/>`;
-        out += `<path d="${put(roundRectPts(-bl / 2 + 5, s * 0.60 * hh - 8, 15, 16, 7))}" fill="#D33A2E" stroke="#3C3C3C" stroke-width="4"/>`;
+        if (dot(F.nrm([0, s, 0]), VIEW) < 0.05) continue;
+        const sidePt = (x, z) => { const t = (z - md.z0) / (md.z1 - md.z0); return [x, s * (hwL - 5 * t), z]; };
+        const seamX = [...md.pillars.map(f => f * F.bl), cb[1] - 6];
+        for (const sx of seamX) {
+            out += `<path d="M ${F.proj(sidePt(sx, zs + 2)).map(v => v.toFixed(1)).join(' ')} L ${F.proj(sidePt(sx, md.z1 - 3)).map(v => v.toFixed(1)).join(' ')}" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round" opacity="0.7"/>`;
+        }
+        const hx = (md.pillars.length ? md.pillars[md.pillars.length - 1] * F.bl : cb[0]) + 14;
+        out += `<path d="${P([sidePt(hx, md.z1 - 20), sidePt(hx + 18, md.z1 - 20), sidePt(hx + 18, md.z1 - 14), sidePt(hx, md.z1 - 14)])}" fill="#4A4A4A" opacity="0.75"/>`;
+        // headlight/taillight corners visible from the flank
+        out += `<path d="${P([sidePt(x1 - r * 0.5, md.z1 - 30), sidePt(x1 - 2, md.z1 - 30), sidePt(x1 - 2, md.z1 - 13), sidePt(x1 - r * 0.5, md.z1 - 13)])}" fill="#FFF6D2" stroke="#3A3A3A" stroke-width="2.5"/>`;
+        out += `<path d="${P([sidePt(x0 + 2, md.z1 - 30), sidePt(x0 + r * 0.45, md.z1 - 30), sidePt(x0 + r * 0.45, md.z1 - 13), sidePt(x0 + 2, md.z1 - 13)])}" fill="#E0392E" stroke="#3A3A3A" stroke-width="2.5"/>`;
     }
 
-    // roof arrow
-    out += `<path d="${put(arrowGeom(m, h))}" fill="#FFFFFF" stroke="#2B2B33" stroke-width="7" stroke-linejoin="round"/>`;
-
-    // side-wall window strip + door line (side-on headings only; seam is horizontal)
-    if (h === 'r' || h === 'l') {
-        const seam = bbox(P)[3];
-        const e0 = rotAll([[-bl * 0.34, 0]], a, cx, cy)[0][0];
-        const e1 = rotAll([[bl * 0.34, 0]], a, cx, cy)[0][0];
-        const sx = Math.min(e0, e1), sw = Math.abs(e1 - e0);
-        const sy = seam + 5, sh2 = WALL - 14;
-        out += `<clipPath id="${id('wband')}"><path d="${toPath(Pw)} ${toPath(P)}" clip-rule="evenodd"/></clipPath>`;
-        out += `<g clip-path="url(#${id('wband')})">
-            <rect x="${sx}" y="${sy}" width="${sw}" height="${sh2}" rx="9" fill="#1F2830" opacity="0.9"/>
-            <rect x="${sx + sw * 0.52}" y="${sy + 2}" width="4" height="${sh2 - 4}" fill="#1F2830" opacity="0.9"/>
-        </g>`;
+    // --- near wheels (arch + tyre + hub) ----------------------------------------
+    const R = md.R, tw = 30;
+    for (const w of wheels) {
+        if (!w.near) continue;
+        const ws = wheelShapes(F, w, R, tw);
+        out += `<path d="${toPath(ws.arch)}" fill="#26262B"/>`;
+        out += `<path d="${toPath(ws.tyre)}" fill="#202024"/>`;
+        out += `<path d="${toPath(ws.face)}" fill="#2A2A30" stroke="#151518" stroke-width="2"/>`;
+        out += `<path d="${toPath(ws.hub)}" fill="#C9CDD4" stroke="#7D828C" stroke-width="2.5"/>`;
     }
 
-    // specular sheen: soft blob over the upper-left of the silhouette, clipped to it
-    const [px0, py0, px1, py1] = bbox(P);
-    const ex = (px1 - px0) / 2, ey = (py1 - py0) / 2;
-    out += `<g clip-path="url(#${id('sil')})">
-        <ellipse cx="${px0 + ex * 0.72}" cy="${py0 + ey * 0.55}" rx="${ex * 0.42}" ry="${ey * 0.30}"
-            fill="#FFFFFF" opacity="0.42" filter="url(#${id('sb')})"/>
-    </g>`;
+    // --- glasshouse: glass panes inset in each visible face; chamfers = pillars --
+    // faces: 0 side-, 1 ch, 2 front, 3 ch, 4 side+, 5 ch, 6 rear, 7 ch
+    for (const f of cab.faces) {
+        if (f.i % 2 === 1) continue;
+        const [a, b, c, d] = f.pts;           // a,b bottom; c,d top
+        const inset = (pts, mx0, mx1, my0, my1) => {
+            const at = (u, v) => lerp(lerp(pts[0], pts[1], u), lerp(pts[3], pts[2], u), v);
+            return [at(mx0, my0), at(mx1, my0), at(mx1, my1), at(mx0, my1)];
+        };
+        const side = f.i === 0 || f.i === 4;
+        if (side) {
+            // split side glass at the B/C pillars (positions in body-length fractions)
+            const xa = a[0], xb = b[0];
+            const cuts = md.pillars.map(fx => fx * F.bl).filter(x => x > Math.min(xa, xb) + 20 && x < Math.max(xa, xb) - 20);
+            const us = [0, ...cuts.map(x => (x - xa) / (xb - xa)).sort((p, q) => p - q), 1];
+            for (let k = 0; k < us.length - 1; k++) {
+                const g = 6 / Math.abs(xb - xa);
+                const u0 = us[k] + (k === 0 ? 0.04 : g), u1 = us[k + 1] - (k === us.length - 2 ? 0.04 : g);
+                out += `<path d="${P(inset(f.pts, u0, u1, 0.12, 0.86))}" fill="url(#${id('glass')})" stroke="#1E2A36" stroke-width="2.5" stroke-linejoin="round"/>`;
+            }
+        } else {
+            out += `<path d="${P(inset(f.pts, 0.06, 0.94, 0.10, 0.88))}" fill="url(#${id('glass')})" stroke="#1E2A36" stroke-width="2.5" stroke-linejoin="round"/>`;
+            out += `<path d="${P(inset(f.pts, 0.16, 0.30, 0.22, 0.80))}" fill="#FFFFFF" opacity="0.30"/>`;
+        }
+    }
 
-    // rim light along the lower silhouette edge (top/wall seam)
-    out += `<path d="${toPath(P)}" fill="none" stroke="url(#${id('rim')})" stroke-width="4.5" stroke-linejoin="round"/>`;
-    return `${svgOpen(C)}${out}</svg>`;
+    // --- roof: sheen + direction arrow ------------------------------------------
+    const roof = cab.top.pts;
+    out += `<clipPath id="${id('roof')}"><path d="${P(roof)}"/></clipPath>`;
+    const rb = bbox(roof.map(F.proj));
+    out += `<g clip-path="url(#${id('roof')})"><ellipse cx="${rb[0] + (rb[2] - rb[0]) * 0.35}" cy="${rb[1] + (rb[3] - rb[1]) * 0.35}" rx="${(rb[2] - rb[0]) * 0.32}" ry="${(rb[3] - rb[1]) * 0.26}" fill="#FFFFFF" opacity="0.45" filter="url(#${id('sb')})"/></g>`;
+    out += `<path d="${P(arrowGeom(m, h).map(p => [p[0], p[1], md.z2 + 0.5]))}" fill="#FFFFFF" stroke="#2B2B33" stroke-width="6" stroke-linejoin="round"/>`;
+    return `${svgOpen(F.C)}${out}</svg>`;
 }
 
-/**
- * Opaque-pixel bounds (canvas px) per sprite set, for the geometry check:
- * face = the top-face silhouette; drawn = everything rendered (incl. wall,
- * contact shadow blur, wheels).
- */
-/** Car-space silhouette polygon (centred at bbox centre), for true-shape SAT. */
+/* ------------------------- geometry helpers (exports) ---------------------- */
+
+/** Car-space ground footprint (centred), for the lot geometry check. */
 export function silPoly(m, h) {
-    const hh = (isDiag(h) ? BODY_W_D : BODY_W) / 2;
-    const P0 = silhouette(m, hh, isDiag(h) ? SHORTEN_D : 0);
-    const bb = bbox(P0);
-    const cen = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2];
-    return P0.map(p => [p[0] - cen[0], p[1] - cen[1]]);
+    const F = frameOf(m, h);
+    const r = Math.min(F.md.rc * 2 * F.hw, F.bl * 0.3);
+    return roundRect(-F.bl / 2, F.bl / 2, F.hw, r);
 }
 
 /** Roof-arrow polygon in car space (+x = heading), same origin as silPoly. */
 export function arrowGeom(m, h) {
-    const hh = (isDiag(h) ? BODY_W_D : BODY_W) / 2;
-    const bl = M[m].bl - 2 * (isDiag(h) ? SHORTEN_D : 0);
-    const g = glassOf(m, bl);
-    const roofLen = g.roof[1] - g.roof[0], rc = (g.roof[0] + g.roof[1]) / 2;
-    const L = (m === 1 ? 0.9 : 0.55) * roofLen;
-    const hw2 = hh * 0.5, sh = hw2 * 0.45, hLen = Math.min(hw2 * 1.8, L * 0.5);
-    const x0 = rc - L / 2;
-    return [[x0, -sh], [x0 + L - hLen, -sh], [x0 + L - hLen, -hw2], [x0 + L, 0],
-            [x0 + L - hLen, hw2], [x0 + L - hLen, sh], [x0, sh]];
+    const F = frameOf(m, h);
+    const md = F.md;
+    const ct = md.cabT.map(f => f * F.bl);
+    const cwt = (F.hw - 5) * md.cabWt;
+    const roofLen = ct[1] - ct[0], rc = (ct[0] + ct[1]) / 2;
+    const L = Math.min(roofLen * 0.82, 150);
+    const hw2 = Math.min(cwt * 0.62, L * 0.42), sh = hw2 * 0.42, hLen = Math.min(hw2 * 1.15, L * 0.55);
+    const xa = rc - L / 2;
+    return [[xa, -sh], [xa + L - hLen, -sh], [xa + L - hLen, -hw2], [xa + L, 0],
+        [xa + L - hLen, hw2], [xa + L - hLen, sh], [xa, sh]];
 }
 
 export function carGeom(m, h) {
-    const { C, a, cx, cy, P, Pw, hh, bl } = frame(m, h);
-    const face = bbox(P);            // canvas-space AABB (not for the SAT check)
-    const faceCar = bbox(silhouette(m, hh, isDiag(h) ? SHORTEN_D : 0)); // car-space bounds
-    const wallB = bbox(Pw);
-    const shadowB = expand(bbox(Pw.map(p => tr(p, 6, 8))), 16); // ~1.5σ visible tail
-    // wheel bounds: deepest two wheels, same math as carUnder
-    const axF = 0.30 * bl, axR = -0.33 * bl;
-    const wheels = [[axF, hh * 0.92], [axF, -hh * 0.92], [axR, hh * 0.92], [axR, -hh * 0.92]]
-        .map(p => rot(p, a)).map(p => tr(p, cx, cy + WALL));
-    wheels.sort((p, q) => q[1] - p[1]);
-    const [, , b2] = wallB;
-    const ww = Math.max(34, hh * 0.30 * 2), wh = Math.max(22, hh * 0.16 * 2);
-    let wheelB = [1e9, 1e9, -1e9, -1e9];
-    for (const [wx] of wheels.slice(0, 2)) {
-        const x = Math.max(wallB[0] + ww * 0.7, Math.min(b2 - ww * 0.7, wx));
-        const y = hullY(Pw, x) - wh * 0.3;
-        wheelB = union(wheelB, [x - ww / 2, y - wh / 2, x + ww / 2, y + wh / 2]);
-    }
-    return { face, faceCar, drawn: union(union(union(bbox(P), wallB), shadowB), wheelB) };
+    const { F, lower, cab, x0, x1, r } = model(m, h);
+    const face = bbox(roundRect(x0, x1, F.hw, r).map(p => F.proj([p[0], p[1], 0])));
+    const faceCar = bbox(silPoly(m, h));
+    const drawn = bbox(lower.all.concat(cab.all).map(F.proj).concat(
+        roundRect(x0 - 4, x1 + 4, F.hw + 4, r).map(p => F.proj([p[0], p[1], 0])).map(p => [p[0] + 25, p[1] + 29])));
+    return { face, faceCar, drawn };
 }
-const expand = (b, e) => [b[0] - e, b[1] - e, b[2] + e, b[3] + e];
-const union = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
 
 /* --------------------------------- exports ---------------------------------- */
 
@@ -340,9 +381,8 @@ export function arrowCheck() {
     const res = [];
     for (let m = 1; m <= 3; m++) {
         for (const h of HEADINGS) {
-            const tipCar = arrowGeom(m, h)[3];                  // arrow tip in car space (+x)
-            const rad = ANG[h] * Math.PI / 180;
-            const [tx, ty] = rot(tipCar, rad);                  // screen vector
+            const tipCar = arrowGeom(m, h)[3];
+            const [tx, ty] = rot2(tipCar, ANG[h] * Math.PI / 180);
             res.push({ m, h, tip: [Math.round(tx), Math.round(ty)], ang: Math.round(ANG[h]) });
         }
     }
