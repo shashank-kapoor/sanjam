@@ -169,6 +169,36 @@ describe('planShuffle', () => {
         expect(g.status).toBe('won');
     });
 
+    it('uses a non-collector token when level 9 has no active candidate token', () => {
+        const game = new Game(loadLevel(9));
+        for (const id of [9, 4, 8, 12]) {
+            game.tap(id);
+            settle(game);
+        }
+        const parked = game.cars.filter(c => c.state === 'parked');
+        const candidates = parked.filter(c => game.probeTap(c.id).kind === 'exit');
+        const candidateLengths = new Set(candidates.map(c => c.len));
+        const active = game.picture.activeColors();
+        expect(candidates.length).toBeGreaterThan(0);
+        expect(game.spotsHeld).toBeLessThan(game.roadCapacity);
+        expect(parked.some(c => candidateLengths.has(c.len) && active.has(c.color))).toBe(false);
+
+        const plan = planShuffle(game, makeRng(1));
+        expect(plan).not.toBeNull();
+        const target = game.clone();
+        target.applyRecolor(plan!.assign);
+        let usesNonCollector = false;
+        for (const id of plan!.taps) {
+            if (!target.picture.activeColors().has(target.cars[id].color)) {
+                usesNonCollector = true;
+            }
+            target.tap(id);
+            settle(target);
+        }
+        expect(usesNonCollector).toBe(true);
+        expect(target.status).toBe('won');
+    });
+
     it('is deterministic for a given seed', () => {
         const g1 = new Game(loadLevel(50));
         const g2 = new Game(loadLevel(50));

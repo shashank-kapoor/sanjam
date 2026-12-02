@@ -24,9 +24,8 @@ interface Token { len: number; color: string; capacity: number }
 
 /**
  * Shuffle booster, constructive greedy: work on a clone; repeatedly give a
- * randomly picked exit-able parked car a still-unused (color, capacity)
- * token from the same-length pool whose colour is currently active in the
- * sand (preferring the colour with the most exposed grains), then tap it.
+ * randomly picked exit-able parked car a still-unused same-length token,
+ * preferring active colours with the most exposed grains, then tap it.
  * Because tokens are only re-dealt, never fabricated, every reachable win
  * is a legal shuffle plan. Returns null when no restart finds a plan.
  */
@@ -64,31 +63,39 @@ export function planShuffle(
             const active = sim.picture.activeColors();
             const candidateLengths = [false, false, false, false];
             candidates.forEach(id => { candidateLengths[sim.cars[id].len] = true; });
+            const usableTokens: Token[] = [];
             const activeTokens: Token[] = [];
             for (let len = 1; len <= 3; len++) {
                 if (!candidateLengths[len]) continue;
                 tokensByLen[len].forEach(t => {
+                    usableTokens.push(t);
                     if (active.has(t.color)) activeTokens.push(t);
                 });
             }
-            // No usable token means nothing more can be collected by any
-            // parked car — cars already on the road can't save this either.
-            if (activeTokens.length === 0) { ok = false; break; }
-            // Prefer the active colour with the most grains exposed.
-            const counts = new Map<string, number>();
-            for (let c = 0; c < sim.picture.w; c++) {
-                const col = sim.picture.exposedColor(c);
-                if (col !== null) counts.set(col, (counts.get(col) ?? 0) + 1);
+            if (usableTokens.length === 0 && sim.spotsHeld >= sim.roadCapacity) {
+                ok = false;
+                break;
             }
-            let best = -1;
-            let bestColors: string[] = [];
-            for (const t of activeTokens) {
-                const n = counts.get(t.color) ?? 0;
-                if (n > best) { best = n; bestColors = [t.color]; }
-                else if (n === best) bestColors.push(t.color);
+            let token: Token;
+            if (activeTokens.length === 0) {
+                token = usableTokens[Math.floor(rng() * usableTokens.length)];
+            } else {
+                // Prefer the active colour with the most grains exposed.
+                const counts = new Map<string, number>();
+                for (let c = 0; c < sim.picture.w; c++) {
+                    const col = sim.picture.exposedColor(c);
+                    if (col !== null) counts.set(col, (counts.get(col) ?? 0) + 1);
+                }
+                let best = -1;
+                let bestColors: string[] = [];
+                for (const t of activeTokens) {
+                    const n = counts.get(t.color) ?? 0;
+                    if (n > best) { best = n; bestColors = [t.color]; }
+                    else if (n === best) bestColors.push(t.color);
+                }
+                const pool = activeTokens.filter(t => bestColors.includes(t.color));
+                token = pool[Math.floor(rng() * pool.length)];
             }
-            const pool = activeTokens.filter(t => bestColors.includes(t.color));
-            const token = pool[Math.floor(rng() * pool.length)];
             const tokenPool = tokensByLen[token.len];
             tokenPool.splice(tokenPool.indexOf(token), 1);
             const sameLengthCandidates = candidates.filter(id => sim.cars[id].len === token.len);
